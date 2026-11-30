@@ -1,0 +1,122 @@
+package com.huazhou.ime;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** 本地常用英语词表，只做前缀联想，不联网。 */
+public final class English {
+
+    private English() {
+    }
+
+    /** 按大致常用程度排的常见词，前 100 多个足够日常短句。 */
+    public static final String[] COMMON = {
+            "the", "be", "to", "of", "and", "a", "in", "that", "have", "i",
+            "it", "for", "not", "on", "with", "he", "as", "you", "do", "at",
+            "this", "but", "his", "by", "from", "they", "we", "say", "her", "she",
+            "or", "an", "will", "my", "one", "all", "would", "there", "their", "what",
+            "so", "up", "out", "if", "about", "who", "get", "which", "go", "me",
+            "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
+            "people", "into", "year", "your", "good", "some", "could", "them", "see", "other",
+            "than", "then", "now", "look", "only", "come", "over", "think", "also", "back",
+            "after", "use", "two", "how", "our", "work", "first", "well", "way", "even",
+            "new", "want", "because", "any", "these", "give", "day", "most", "us", "is",
+            "are", "was", "were", "been", "has", "had", "did", "does", "doing", "done",
+            "hello", "hi", "thanks", "thank", "please", "sorry", "yes", "ok", "okay", "great",
+            "goodbye", "bye", "welcome", "today", "tomorrow", "yesterday", "morning", "night",
+            "water", "food", "home", "house", "school", "work", "friend", "family", "mother",
+            "father", "brother", "sister", "child", "children", "book", "phone", "computer",
+            "message", "email", "name", "number", "address", "city", "country", "world",
+            "help", "need", "love", "happy", "fine", "nice", "bad", "big", "small", "more",
+            "very", "really", "maybe", "sure", "right", "left", "next", "last", "again",
+            "before", "still", "here", "where", "why", "while", "much", "many", "little",
+            "long", "short", "high", "low", "early", "late", "keep", "let", "put", "run",
+            "walk", "talk", "read", "write", "send", "call", "buy", "pay", "open", "close",
+            "start", "stop", "wait", "play", "watch", "eat", "drink", "sleep", "live",
+            "school", "office", "hotel", "station", "airport", "market", "shop", "restaurant",
+            "english", "chinese", "language", "word", "sentence", "question", "answer",
+            "problem", "idea", "thing", "way", "life", "money", "price", "free", "new",
+            // 日常与手机/办公补充
+            "application", "app", "data", "network", "browser", "search", "click", "install",
+            "version", "system", "device", "screen", "keyboard", "battery", "charge", "camera",
+            "picture", "video", "music", "movie", "news", "weather", "map", "direction",
+            "ticket", "train", "bus", "car", "bike", "travel", "room", "order", "delivery",
+            "customer", "service", "discount", "payment", "cash", "card", "bank", "meeting",
+            "project", "team", "manager", "business", "market", "store", "coffee", "tea",
+            "breakfast", "lunch", "dinner", "afternoon", "evening", "week", "month", "holiday",
+            "birthday", "best", "better", "fast", "slow", "easy", "hard", "busy", "free",
+            "understand", "remember", "forget", "learn", "teach", "speak", "listen", "study",
+            "drive", "sell", "receive", "meet", "visit", "return", "leave", "arrive", "find",
+            "lose", "tell", "ask", "answer", "welcome", "congratulations", "luck", "safe",
+            "danger", "careful", "quiet", "loud", "clean", "dirty", "hot", "cold", "warm",
+            "cool", "dry", "wet", "light", "dark", "full", "empty", "same", "different",
+            "important", "possible", "impossible", "ready", "tired", "hungry", "thirsty",
+            "beautiful", "difficult", "simple", "strong", "weak", "healthy", "sick", "doctor",
+            "medicine", "hospital", "police", "fire", "station", "airport", "ticket", "passport",
+            "hotel", "restaurant", "menu", "breakfast", "lunch", "dinner", "delicious", "taste",
+            // 语言学习与输入补充
+            "conversation", "dictionary", "pronunciation", "translate", "translation",
+            "practice", "example", "paragraph", "mistake", "correct", "typing", "input",
+            "meaning", "explain", "repeat", "remember", "forget", "understand", "improve"
+    };
+
+    /** 常用短句：英文页没有前缀时显示，点一下整句上屏。 */
+    public static final String[] PHRASES = {
+            "thank you", "good morning", "good afternoon", "good evening", "good night",
+            "how are you", "i am fine", "see you", "see you later", "see you tomorrow",
+            "excuse me", "i am sorry", "no problem", "no worries", "you are welcome",
+            "how much", "where is it", "i need help", "can you help me", "what is this",
+            "nice to meet you", "have a nice day", "good luck", "take care", "on my way",
+            "be right back", "i don't know", "i understand", "of course", "maybe later",
+            "happy birthday", "happy new year", "merry christmas", "let's go", "hurry up",
+            "wait a moment", "come here", "i love you", "i miss you", "what happened",
+            "are you okay", "that's great", "sounds good", "i agree", "i disagree",
+            "good job", "well done", "congratulations", "thank you very much", "please wait",
+            // 第二批日常短句
+            "how have you been", "long time no see", "what do you do", "where are you from",
+            "i am from china", "do you speak english", "please speak slowly", "could you repeat that",
+            "i don't understand", "can you say that again", "how do i get there", "how far is it",
+            "how much is this", "i would like this", "please give me", "keep the change",
+            "have a safe trip", "get well soon", "see you next time", "let's keep in touch",
+            "i will call you", "send me a message", "can i help you", "what is your name",
+            "my name is", "nice weather today", "i am hungry", "i am thirsty", "where is the toilet",
+            "how old are you", "i am learning chinese", "please help me"
+    };
+
+    /** 空前缀给常用词，有前缀时按字母开头匹配，最多 6 个。 */
+    public static List<String> suggest(String prefix) {
+        ArrayList<String> out = new ArrayList<>();
+        String p = prefix == null ? "" : prefix.toLowerCase();
+        if (p.isEmpty()) return top(6);
+        for (String w : COMMON) {
+            if (w.startsWith(p) && !out.contains(w)) {
+                out.add(w);
+                if (out.size() >= 6) break;
+            }
+        }
+        return out;
+    }
+
+    public static List<String> top(int n) {
+        ArrayList<String> out = new ArrayList<>();
+        for (String w : COMMON) {
+            if (!out.contains(w)) {
+                out.add(w);
+                if (out.size() >= n) break;
+            }
+        }
+        return out;
+    }
+
+    /** 没有英文前缀时展示的常用短句，最多 n 条。 */
+    public static List<String> topPhrases(int n) {
+        ArrayList<String> out = new ArrayList<>();
+        for (String p : PHRASES) {
+            if (!out.contains(p)) {
+                out.add(p);
+                if (out.size() >= n) break;
+            }
+        }
+        return out;
+    }
+}
