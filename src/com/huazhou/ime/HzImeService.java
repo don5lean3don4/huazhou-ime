@@ -39,6 +39,25 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
     private boolean hapticMode;
     private int accentMode;
 
+    /** 上一次真正推给输入框的组合串；相同就不再重复推送。 */
+    private String pushedComposing = null;
+    /** 推组合串时用的那个 InputConnection，换了连接要重推一次。 */
+    private InputConnection pushedConn = null;
+    /**
+     * 有些输入框（抖音 AI 等）每收到一次 setComposingText 就重启输入，
+     * 重启又触发一次推送，于是「打一个字母，屏幕一直重复那个字母」。
+     * 检测到这种反复重启后，这个输入框只在我们自己的缓冲条里显示拼音，
+     * 不再往输入框推组合文本。
+     */
+    private boolean composingBlocked = false;
+    private long lastStartInputAt = 0L;
+    private int startInputBurst = 0;
+    private int lastFieldId = -1;
+    private String lastFieldPkg = null;
+    /** 组合串推送限速：2 秒内最多 24 次，超了就当这个输入框吃不住。 */
+    private long composeWindowStart = 0L;
+    private int composeWindowCount = 0;
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -98,17 +117,44 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
     public void onStartInput(EditorInfo attribute, boolean restarting) {
         super.onStartInput(attribute, restarting);
         editorInfo = attribute;
-        if (!restarting) {
+
+        // 有的输入框（抖音 AI 一类）每次上屏/改组合串都会把输入重启一遍。
+        // 短时间内同一输入框接连重启，说明它吃不住组合文本，直接停用。
+        long now = android.os.SystemClock.uptimeMillis();
+        int fid = attribute == null ? 0 : attribute.fieldId;
+        String pkg = attribute == null || attribute.packageName == null
+                ? "" : attribute.packageName.toString();
+        boolean sameField = fid == lastFieldId && pkg.equals(lastFieldPkg);
+        long gap = now - lastStartInputAt;
+        if (sameField && gap < 1500) startInputBurst++;
+        else startInputBurst = 0;
+        lastStartInputAt = now;
+        lastFieldId = fid;
+        lastFieldPkg = pkg;
+        if (startInputBurst >= 3) {
+            composingBlocked = true;
+            pushedComposing = null;
+            pushedConn = null;
+        }
+
+        // 同一个输入框一秒半内又「重新开始」，多半是它自己被文字变化触发的重启；
+        // 这时清空缓冲会把刚打的拼音吞掉，留着。
+        boolean spuriousRestart = !restarting && sameField && gap < 1500;
+        if (!restarting && !spuriousRestart) {
             buffer.setLength(0);
             asciiPrefix.setLength(0);
             lastGlyph = null;
+            pushedComposing = null;
+            pushedConn = null;
             if (smart != null) smart.clearPending();
             // 安装页可能刚删过自造词，重新聚焦时刷新一遍用户数据
             if (context instanceof PrefsContext) ((PrefsContext) context).reload();
         }
         syncAppearanceIfNeeded();
         updateEnterLabel();
-        refresh();
+        // 关键：启动输入时只刷新候选，不再往输入框重推组合串。
+        // 否则输入框重启 -> 重推 -> 再重启，就会一直重复同一个字母。
+        refresh(false);
         if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
     }
 
@@ -191,6 +237,22 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
 
     @Override
     public void onFinishInput() {
+        // 退出输入框前把组合区收干净，别让它留在别人的输入框里
+        try {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic != null && pushedComposing != null && !pushedComposing.isEmpty()) {
+                ic.finishComposingText();
+            }
+        } catch (Exception ignored) {
+        }
+        pushedComposing = null;
+        pushedConn = null;
+        composingBlocked = false;
+        startInputBurst = 0;
+        composeWindowStart = 0L;
+        composeWindowCount = 0;
+        lastFieldId = -1;
+        lastFieldPkg = null;
         buffer.setLength(0);
         asciiPrefix.setLength(0);
         lastGlyph = null;
@@ -204,26 +266,78 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
     }
 
     private void refresh() {
+        refresh(true);
+    }
+
+    /** pushComposing=false 时只刷新候选栏，不碰输入框里的文字。 */
+    private void refresh(boolean pushComposing) {
         if (view == null) return;
         view.setBuffer(buffer.toString());
         List<Dict.Item> base = dict.query(buffer.toString());
         List<Dict.Item> items = smart == null ? base : smart.assemble(base, buffer.toString(), lastGlyph);
         currentItems = items;
         view.setCandidates(items);
+        if (pushComposing) pushComposingText();
+    }
+
+    /**
+     * 把拼音缓冲作为组合文本推给输入框。三重保险：
+     * 1) 同一个连接、同一个串不重复推（重复推会被部分输入框当成新文字插入）；
+     * 2) 输入框反复重启后直接停推，只在我们自己的缓冲条里显示；
+     * 3) 缓冲清空时只在确实推过组合串的情况下收尾。
+     */
+    private void pushComposingText() {
+        String cur = buffer.toString();
+        if (composingBlocked) {
+            pushedComposing = cur;
+            return;
+        }
         try {
             InputConnection ic = getCurrentInputConnection();
-            if (ic != null) {
-                if (buffer.length() == 0) ic.finishComposingText();
-                else ic.setComposingText(buffer.toString(), 1);
+            if (ic == null) return;
+            if (cur.isEmpty()) {
+                if (pushedComposing != null && !pushedComposing.isEmpty()) {
+                    ic.finishComposingText();
+                }
+                pushedComposing = "";
+                pushedConn = ic;
+                return;
             }
+            if (ic == pushedConn && cur.equals(pushedComposing)) return;
+            // 正常人手打 2 秒也到不了 24 次；到了就是输入框在回灌/重启，
+            // 再推下去只会无限重复，直接停用组合文本。
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - composeWindowStart > 2000) {
+                composeWindowStart = now;
+                composeWindowCount = 0;
+            }
+            composeWindowCount++;
+            if (composeWindowCount > 24) {
+                composingBlocked = true;
+                pushedComposing = cur;
+                return;
+            }
+            ic.setComposingText(cur, 1);
+            pushedComposing = cur;
+            pushedConn = ic;
         } catch (Exception ignored) {
         }
     }
 
+    /** 往输入框真正落字之后调用：组合区已经没了，下次要重新推。 */
+    private void markCommitted() {
+        pushedComposing = null;
+        pushedConn = null;
+    }
+
     @Override
     public void onLetter(String s) {
-        // 48 字符约 12 个音节，够打一整句；旧上限 24 满了会静默吞键，看着像卡死
-        if (buffer.length() >= 48) return;
+        // 48 字符约 12 个音节，够打一整句。真打满了不能静默吞键（看着像卡死）：
+        // 先把当前候选/整串上屏，再接着收新字母。
+        if (buffer.length() >= 48) {
+            flushBufferForCommit();
+            if (buffer.length() >= 48) buffer.setLength(0);
+        }
         asciiPrefix.setLength(0);
         // 声调就是音节的结束符：打完 don5 再打 l，应该是 don5 + 新音节 l…，
         // 不能把 5 往后挪（挪了就变成 donl5，连打整句全废）。
@@ -264,6 +378,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             CharSequence sel = ic.getSelectedText(0);
             if (sel != null && sel.length() > 0) {
                 ic.commitText("", 1);
+                markCommitted();
             } else {
                 boolean ok = ic.deleteSurroundingText(1, 0);
                 // 少数输入框不认 deleteSurroundingText，补一个物理删除键
@@ -296,11 +411,13 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             // 没有候选的拼音（比如想直接打拉丁字母）空格把它原样上屏
             if (buffer.length() > 0) {
                 ic.commitText(buffer.toString(), 1);
+                markCommitted();
                 buffer.setLength(0);
                 refresh();
                 return;
             }
             ic.commitText(" ", 1);
+            markCommitted();
             if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
         } catch (Exception ignored) {
         }
@@ -340,6 +457,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                     onCandidateItem(top);
                 } else {
                     ic.commitText(buffer.toString(), 1);
+                    markCommitted();
                     buffer.setLength(0);
                     refresh();
                 }
@@ -361,6 +479,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                 ic.performEditorAction(action);
             } else if (multiline) {
                 ic.commitText("\n", 1);
+                markCommitted();
             } else {
                 // 单行又没有声明动作，退回物理回车键
                 ic.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER));
@@ -384,6 +503,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                     onCandidateItem(top);
                 } else {
                     ic.commitText(buffer.toString(), 1);
+                    markCommitted();
                     buffer.setLength(0);
                     refresh();
                 }
@@ -392,6 +512,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             lastGlyph = null;
             asciiPrefix.setLength(0);
             ic.commitText("\n", 1);
+            markCommitted();
             if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
         } catch (Exception ignored) {
         }
@@ -409,6 +530,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                     onCandidateItem(top);
                 } else {
                     ic.commitText(buffer.toString(), 1);
+                    markCommitted();
                     buffer.setLength(0);
                     refresh();
                 }
@@ -417,6 +539,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             lastGlyph = null;
             asciiPrefix.setLength(0);
             ic.commitText(s, 1);
+            markCommitted();
             refresh();
             if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
         } catch (Exception ignored) {
@@ -426,6 +549,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
     @Override
     public void onCandidateItem(Dict.Item item) {
         try {
+            if (item == null || item.glyph == null || item.glyph.isEmpty()) return;
             // 「存词」不占上屏，只把刚才连着打的字收成自造词
             if (item.kind == Dict.KIND_SAVE) {
                 if (smart != null) smart.savePending();
@@ -453,6 +577,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                 }
             }
             ic.commitText(text, 1);
+            markCommitted();
             if (item.key != null && memory != null) memory.bump(item.key);
             Dict.Item learned = text.equals(item.glyph) ? item
                     : new Dict.Item(item.syllable, text, 0, item.kind, null, 0, false);
@@ -469,8 +594,9 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
     public void onCandidate(String glyph) {
         try {
             InputConnection ic = getCurrentInputConnection();
-            if (ic == null) return;
+            if (ic == null || glyph == null || glyph.isEmpty()) return;
             ic.commitText(glyph, 1);
+            markCommitted();
             String syl = dict == null ? null : dict.syllableOfGlyph(glyph);
             if (syl != null) {
                 if (memory != null) memory.bump("g:" + glyph);
@@ -519,6 +645,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             onCandidateItem(top);
         } else {
             ic.commitText(buffer.toString(), 1);
+            markCommitted();
             buffer.setLength(0);
             refresh();
         }
@@ -598,6 +725,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             if (smart != null) smart.breakSequence();
             lastGlyph = null;
             ic.commitText(word + " ", 1);
+            markCommitted();
             asciiPrefix.setLength(0);
             refresh();
             updateEnglishSuggestions();
@@ -626,6 +754,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             if (smart != null) smart.breakSequence();
             lastGlyph = null;
             ic.commitText(text, 1);
+            markCommitted();
             refresh();
             updateEnglishSuggestions();
         } catch (Exception ignored) {
@@ -644,6 +773,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                     onCandidateItem(top);
                 } else {
                     ic.commitText(buffer.toString(), 1);
+                    markCommitted();
                     buffer.setLength(0);
                     refresh();
                 }
@@ -653,6 +783,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             asciiPrefix.setLength(0);
             ClipHistory.add(this, text);
             ic.commitText(text, 1);
+            markCommitted();
             refresh();
             if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
         } catch (Exception ignored) {
@@ -671,6 +802,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                         onCandidateItem(top);
                     } else {
                         ic.commitText(buffer.toString(), 1);
+                        markCommitted();
                         buffer.setLength(0);
                         refresh();
                     }
@@ -744,6 +876,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
                 if (top != null) onCandidateItem(top);
                 else {
                     ic.commitText(buffer.toString(), 1);
+                    markCommitted();
                     buffer.setLength(0);
                     refresh();
                 }
@@ -752,6 +885,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
             lastGlyph = null;
             asciiPrefix.setLength(0);
             ic.commitText(text, 1);
+            markCommitted();
             refresh();
             if (view != null && view.isEnglishTab()) updateEnglishSuggestions();
         } catch (Exception ignored) {

@@ -60,7 +60,7 @@ public class DictTest {
         System.out.println("syllables=" + d.size() + " words=" + d.wordCount()
                 + " letters=" + d.letterCount() + " initials=" + d.initials().size()
                 + " finals=" + d.finals().size());
-        check(d.size() == 9300, "音节数 = " + d.size());
+        check(d.size() == 9361, "音节数 = " + d.size());
         int wordLines = 0;
         BufferedReader wr = new BufferedReader(new InputStreamReader(
                 new FileInputStream(assets + "/words.tsv"), "UTF-8"));

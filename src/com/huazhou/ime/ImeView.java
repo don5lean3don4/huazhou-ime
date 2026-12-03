@@ -1089,28 +1089,63 @@ public class ImeView extends LinearLayout {
     }
 
     private void attachRepeat(View v, final Runnable action) {
-        v.setOnTouchListener(new View.OnTouchListener() {
-            private final Runnable repeat = new Runnable() {
-                @Override
-                public void run() {
-                    action.run();
-                    handler.postDelayed(this, 55);
+        final int[] repeats = {0};
+        final boolean[] held = {false};
+        final Runnable repeat = new Runnable() {
+            @Override
+            public void run() {
+                // 手指已经离键还继续跑，就是 ACTION_UP 丢了的“幽灵连发”。
+                // 这里再兜一层：最多连发 80 次（约 4.4 秒），到点自己停。
+                if (!held[0] || repeats[0] >= 80) {
+                    held[0] = false;
+                    return;
                 }
-            };
-
+                repeats[0]++;
+                action.run();
+                handler.postDelayed(this, 55);
+            }
+        };
+        final View.OnTouchListener listener = new View.OnTouchListener() {
             @Override
             public boolean onTouch(View view, MotionEvent e) {
                 int a = e.getActionMasked();
                 if (a == MotionEvent.ACTION_DOWN) {
+                    // 上一次的连发没停干净就再来一次，会变成双倍速
+                    handler.removeCallbacks(repeat);
+                    repeats[0] = 0;
+                    held[0] = true;
                     if (keyHaptic) {
                         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     }
                     action.run();
                     handler.postDelayed(repeat, 380);
                 } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                    held[0] = false;
                     handler.removeCallbacks(repeat);
+                } else if (a == MotionEvent.ACTION_MOVE) {
+                    // 手指滑出键帽就停，别一边划一边删/移光标
+                    float x = e.getX(), y = e.getY();
+                    float slop = pxf(14);
+                    if (x < -slop || y < -slop || x > view.getWidth() + slop
+                            || y > view.getHeight() + slop) {
+                        held[0] = false;
+                        handler.removeCallbacks(repeat);
+                    }
                 }
                 return true;
+            }
+        };
+        v.setOnTouchListener(listener);
+        // 键盘被收起/视图被移走时，触摸事件不会再来，必须主动停
+        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View view) {
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View view) {
+                held[0] = false;
+                handler.removeCallbacks(repeat);
             }
         });
     }
