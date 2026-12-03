@@ -53,7 +53,12 @@ public class SetupActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView title = new TextView(this);
-        title.setText("化州文输入法");
+        String ver = "";
+        try {
+            ver = "  v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+        }
+        title.setText("化州文输入法" + ver);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
         title.setTextColor(0xFF11324D);
         title.setTypeface(Typeface.DEFAULT_BOLD);

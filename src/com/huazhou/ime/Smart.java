@@ -43,7 +43,21 @@ public class Smart {
         if (!empty) {
             String first = firstSyllable(buffer);
             if (first != null) addUserWords(out, first);
-            if (syllableCount(buffer) >= 2) addSentences(out, buffer, lastGlyph);
+            if (syllableCount(buffer) >= 2) {
+                int before = out.size();
+                addSentences(out, buffer, lastGlyph);
+                boolean gotSentence = false;
+                for (int i = before; i < out.size(); i++) {
+                    if (out.get(i).kind == Dict.KIND_SENTENCE) { gotSentence = true; break; }
+                }
+                // 整句没规划出来（有音节打错、或音节不在字典里）时，至少把最后
+                // 一个音节的候选摆出来，别让候选栏整片空白只剩罗马字母。
+                if (!gotSentence) addTailFallback(out, buffer);
+            } else if (base.isEmpty()) {
+                // 例：don5le —— 下一个音节才打了字母还没点调，整串已经不是合法音节，
+                // query 什么都给不出；这时退一步显示上一个完整音节的候选。
+                addTailFallback(out, buffer);
+            }
         } else if (lastGlyph != null && !lastGlyph.isEmpty()) {
             addPredictions(out, lastGlyph);
         }
@@ -170,7 +184,9 @@ public class Smart {
     }
 
     private void addSentences(List<Dict.Item> out, String buffer, String lastGlyph) {
-        String buf = buffer.toLowerCase();
+        // 空格、撇号、上标逗号这类分隔符不参与切分，否则整串会匹配失败
+        String buf = buffer.toLowerCase().replace(" ", "").replace("'", "")
+                .replace("\u2019", "").replace("`", "");
         int n = buf.length();
         List<List<State>> best = new ArrayList<>(n + 1);
         for (int i = 0; i <= n; i++) best.add(new ArrayList<State>(K));
@@ -221,10 +237,68 @@ public class Smart {
             }
             added++;
         }
+        // 兜底：DP 没走出来（打分被剪掉、或者某个音节没收录）时，用最左最长贪心逐音节拼一条，
+        // 至少保证连打能出化州文，不会只剩罗马字母。
+        if (added == 0) {
+            String g = greedyCompose(buf);
+            if (g != null) {
+                out.add(new Dict.Item("整句", g, 0, Dict.KIND_SENTENCE, null, 0, false));
+                String hz = toHanziByContext(g, lastGlyph);
+                if (!hz.equals(g)) {
+                    out.add(new Dict.Item("整句·汉", hz, 0, Dict.KIND_SENTENCE, null, 0, false));
+                }
+            }
+        }
     }
 
-    private int ctxScore(String prev, String cur) {
-        if (prev == null || prev.isEmpty()) return 0;
+    /** 从左到右每次取最长的合法带调音节，拼成一条字形串；不足两个音节返回 null。 */
+    private String greedyCompose(String buf) {
+        StringBuilder sb = new StringBuilder();
+        int pos = 0, n = buf.length(), syl = 0;
+        while (pos < n) {
+            int take = 0;
+            String g = null;
+            for (int len = Math.min(8, n - pos); len >= 1; len--) {
+                String sub = buf.substring(pos, pos + len);
+                if (!endsWithTone(sub) || !dict.hasSyllable(sub)) continue;
+                String gg = dict.firstGlyph(sub);
+                if (gg == null) continue;
+                take = len;
+                g = gg;
+                break;
+            }
+            if (take == 0) return null;
+            sb.append(g);
+            pos += take;
+            syl++;
+        }
+        return syl >= 2 ? sb.toString() : null;
+    }
+
+    /** 整句规划不出来时，把「最后一个音节」的候选补出来，避免候选栏全空。 */
+    private void addTailFallback(List<Dict.Item> out, String buffer) {
+        String b = buffer.toLowerCase();
+        int last = -1, prev = -1;
+        for (int i = 0; i < b.length(); i++) {
+            if (isTone(b.charAt(i))) {
+                prev = last;
+                last = i;
+            }
+        }
+        if (last < 0) return;
+        int start = prev + 1;
+        String tail = b.substring(start, last + 1);
+        if (tail.equals(b)) return;                 // 只有一个音节，query 已经给过
+        int n = 0;
+        for (Dict.Item it : dict.query(tail)) {
+            if (n >= 20) break;
+            if (it == null || it.kind == Dict.KIND_GLOSS) continue;
+            out.add(it);
+            n++;
+        }
+    }
+
+    private int ctxScore(String prev, String cur) {        if (prev == null || prev.isEmpty()) return 0;
         int user = Math.min(9, ctx.bigram(prev, cur));
         int base = Math.min(4, dict.baselineBigram(prev, cur) / 200);
         return user + base;

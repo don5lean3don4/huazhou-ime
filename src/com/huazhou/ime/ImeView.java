@@ -795,7 +795,10 @@ public class ImeView extends LinearLayout {
         candidateRow.removeAllViews();
         wordRow.removeAllViews();
         int words = 0;
+        int shown = 0;   // 候选栏一次最多渲染 60 个，避免每个按键重建上千个 View 造成卡顿
         for (Dict.Item it : items) {
+            if (shown >= 60) break;
+            shown++;
             if (it.kind == Dict.KIND_WORD || it.kind == Dict.KIND_GLOSS
                     || it.kind == Dict.KIND_PREDICT || it.kind == Dict.KIND_SENTENCE
                     || it.kind == Dict.KIND_USERWORD || it.kind == Dict.KIND_SAVE

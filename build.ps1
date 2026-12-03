@@ -35,7 +35,7 @@ Invoke-Native "$bt\aapt2.exe" @(
     '--manifest', "$root\AndroidManifest.xml", '-R', "$build\res.zip",
     '-A', "$root\assets", '--java', "$build\gen",
     '--min-sdk-version', '21', '--target-sdk-version', '34',
-    '--version-code', '36', '--version-name', '9.15', '--auto-add-overlay'
+    '--version-code', '39', '--version-name', '9.18', '--auto-add-overlay'
 ) | Out-Null
 
 Write-Host '[3/6] javac'

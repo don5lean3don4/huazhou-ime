@@ -222,18 +222,12 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
 
     @Override
     public void onLetter(String s) {
-        // 24 字符约 6-8 个音节，够打一个短句；再长候选栏和输入框都会吃力
-        if (buffer.length() >= 24) return;
+        // 48 字符约 12 个音节，够打一整句；旧上限 24 满了会静默吞键，看着像卡死
+        if (buffer.length() >= 48) return;
         asciiPrefix.setLength(0);
-        int n = buffer.length();
-        if (n > 0 && isTone(buffer.charAt(n - 1))) {
-            // 声调永远保持在末尾：先打调再打字母时把调挪到最后
-            char tone = buffer.charAt(n - 1);
-            buffer.deleteCharAt(n - 1);
-            buffer.append(s).append(tone);
-        } else {
-            buffer.append(s);
-        }
+        // 声调就是音节的结束符：打完 don5 再打 l，应该是 don5 + 新音节 l…，
+        // 不能把 5 往后挪（挪了就变成 donl5，连打整句全废）。
+        buffer.append(s);
         refresh();
     }
 
@@ -314,6 +308,10 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
 
     /** 当前候选里第一个能上屏的（跳过释义和「存词」按钮）。 */
     private Dict.Item firstSelectable() {
+        if (buffer.length() == 0) return null;
+        // 末尾不是声调 = 最后一个音节还没打完（如 don5le），这时候按候选上屏
+        // 会把后面半截字母吞掉，所以一律不选，交给调用方把整串原样上屏。
+        if (!isTone(buffer.charAt(buffer.length() - 1))) return null;
         int tones = 0;
         for (int i = 0; i < buffer.length(); i++) if (isTone(buffer.charAt(i))) tones++;
         // 不带调的缓冲是原始拉丁字母，空格/回车应该原样上屏，不去选化州字

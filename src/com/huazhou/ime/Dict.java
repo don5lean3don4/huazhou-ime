@@ -165,10 +165,30 @@ public class Dict {
             });
         } catch (Exception ignored) {
         }
-        syllables = a.toArray(new String[0]);
-        glyphs = b.toArray(new String[0]);
-        hanzi = c.toArray(new String[0]);
-        gloss = d.toArray(new String[0]);
+        // 查询靠二分查找，字典文件必须按音节升序。手改过字典（追加、插行）顺序容易乱，
+        // 这里统一按音节重排，保证 indexOfSyllable / listGlyph 永远查得到。
+        final List<String> key = a;
+        int n0 = a.size();
+        Integer[] order = new Integer[n0];
+        for (int i = 0; i < n0; i++) order[i] = i;
+        java.util.Arrays.sort(order, new java.util.Comparator<Integer>() {
+            @Override
+            public int compare(Integer x, Integer y) {
+                return key.get(x).compareTo(key.get(y));
+            }
+        });
+        String[] sSyl = new String[n0], sGly = new String[n0], sHz = new String[n0], sGl = new String[n0];
+        for (int i = 0; i < n0; i++) {
+            int k = order[i];
+            sSyl[i] = a.get(k);
+            sGly[i] = b.get(k);
+            sHz[i] = c.get(k);
+            sGl[i] = d.get(k);
+        }
+        syllables = sSyl;
+        glyphs = sGly;
+        hanzi = sHz;
+        gloss = sGl;
 
         for (int i = 0; i < syllables.length; i++) {
             syllableSet.add(syllables[i]);
