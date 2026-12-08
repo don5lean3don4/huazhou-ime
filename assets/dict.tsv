@@ -5,32 +5,36 @@ a4	󴥰󴥶	啊阿呀丫吖鸦
 a5	󴥱󴥷	啊阿哑	
 a6	󴥲󴥸	啊阿	
 ae	󴥑		
+ai	󴥆	嗳挨埃矮	
+ak	󴥢		
+am	󴥜	暗因	
+an	󴥈	印恩	
+ao	󴥊	拗坳	
+ap	󴥤		
+at	󴥣	押鸭压	
+au	󴥛	欧讴瓯怄沤呕	
 ae1	󶇍󶇓		
 ae2	󶇎󶇔		
 ae3	󶇏󶇕		
 ae4	󶇐󶇖		
 ae5	󶇑󶇗		
 ae6	󶇒󶇘		
-ai	󴥆	嗳挨埃矮	
 ai1	󴴭󴴳	嗳	
 ai2	󴴮󴴴		
 ai3	󴴯󴴵		
 ai4	󴴰󴴶	挨埃	
 ai5	󴴱󴴷	矮	
 ai6	󴴲󴴸	矮	
-ak	󴥢		
 ak1	󸆭󸆱		
 ak2	󸆮󸆲		
 ak3	󸆯󸆳		
 ak4	󸆰󸆴		按
-am	󴥜	暗因	
 am1	󷙭󷙳	暗	
 am2	󷙮󷙴		
 am3	󷙯󷙵		
 am4	󷙰󷙶	因	
 am5	󷙱󷙷		
 am6	󷙲󷙸	因	
-an	󴥈	印恩	
 an1	󵃭󵃳	印	
 an2	󵃮󵃴		
 an3	󵃯󵃵		
@@ -44,26 +48,22 @@ ang3	󵋏󵋕
 ang4	󵋐󵋖	庵蓭	
 ang5	󵋑󵋗		
 ang6	󵋒󵋘		
-ao	󴥊	拗坳	
 ao1	󵒭󵒳	拗坳	
 ao2	󵒮󵒴		
 ao3	󵒯󵒵		
 ao4	󵒰󵒶		
 ao5	󵒱󵒷		
 ao6	󵒲󵒸		
-ap	󴥤		
 ap1	󸐭󸐳		
 ap2	󸐮󸐴		
 ap3	󸐯󸐵		
 ap4	󸐰󸐶		
 ap5	󸐱󸐷		
 ap6	󸐲󸐸		
-at	󴥣	押鸭压	
 at1	󸋭󸋱	押鸭压	
 at2	󸋮󸋲		
 at3	󸋯󸋳		
 at4	󸋰󸋴		
-au	󴥛	欧讴瓯怄沤呕	
 au1	󷒍󷒓		
 au2	󷒎󷒔		
 au3	󷒏󷒕		
@@ -129,7 +129,7 @@ bat4	󸋸󸋼
 bau1	󷒙󷒟		
 bau2	󷒚󷒠		
 bau3	󷒛󷒡		
-bau4	󷒜󷒢		蹲
+bau4	󷒜󷒢		
 bau5	󷒝󷒣		
 bau6	󷒞󷒤		
 be1	󵸙󵸟		
@@ -410,12 +410,12 @@ buem3	󷩇󷩍
 buem4	󷩈󷩎		
 buem5	󷩉󷩏		
 buem6	󷩊󷩐		
-buen1	󷋅󷋋	半	
+buen1	󷋅󷋋		
 buen2	󷋆󷋌		
-buen3	󷋇󷋍	叛伴绊拌跘胖泮溿	
-buen4	󷋈󷋎	搬般	
-buen5	󷋉󷋏	本	
-buen6	󷋊󷋐	本搬	
+buen3	󷋇󷋍		
+buen4	󷋈󷋎		
+buen5	󷋉󷋏		
+buen6	󷋊󷋐		
 bueng1	󶥥󶥫		
 bueng2	󶥦󶥬		
 bueng3	󶥧󶥭		
@@ -1002,6 +1002,7 @@ cuun3	󵵧󵵭
 cuun4	󵵨󵵮		
 cuun5	󵵩󵵯		
 cuun6	󵵪󵵰		
+dr	󴥃		
 da1	󴧙󴧟		
 da2	󴧚󴧠		
 da3	󴧛󴧡		
@@ -1022,12 +1023,12 @@ dai5	󴶝󴶣	歹带
 dai6	󴶞󴶤	带戴	
 dak1	󸇵󸇹		
 dak2	󸇶󸇺		
-dak3	󸇷󸇻	特凸突	摔／专门
+dak3	󸇷󸇻	特凸突	
 dak4	󸇸󸇼	得德嘚耷	
 dam1	󷛙󷛟		
 dam2	󷛚󷛠		
 dam3	󷛛󷛡	炖榃	
-dam4	󷛝󷛢	蹲吨墩敦沌惇礅砘燉	
+dam4	󷛜󷛢	蹲吨墩敦沌惇礅砘燉	
 dam5	󷛝󷛣	盹囤趸躉丼	
 dam6	󷛞󷛤	吨墩	
 dan1	󵅙󵅟	凳櫈	
@@ -1208,7 +1209,7 @@ dou1	󵛹󵛿	到妒
 dou2	󵛺󵜀		
 dou3	󵛻󵜁	导道盗稻蹈悼度杜渡妒镀	
 dou4	󵛼󵜂	刀都叨氘	
-dou5	󵛽󵜃	岛倒赌堵捣睹	
+dou5	󵛽󵜃	到岛倒赌堵捣睹	
 dou6	󵛾󵜄	刀赌	
 doui1	󶐙󶐟	对兑	
 doui2	󶐚󶐠		
@@ -1224,7 +1225,6 @@ douk1	󸥵󸥹
 douk2	󸥶󸥺		
 douk3	󸥷󸥻	独毒读犊渎椟	
 douk4	󸥸󸥼	笃督	
-dr	󴥃		
 dra1	󴬵󴬻		
 dra2	󴬶󴬼		
 dra3	󴬷󴬽		
@@ -1942,6 +1942,9 @@ e4	󵸐󵸖	唉欸
 e5	󵸑󵸗	唉欸	
 e6	󵸒󵸘	唉欸	
 ea	󴥙		
+ei	󴥇	意唉衣依医铱	
+em	󴥞	应樱婴瑛嘤缨	
+en	󴥚	嗯尔耳而吴误	
 ea1	󷃍󷃓		
 ea2	󷃎󷃔		
 ea3	󷃏󷃕		
@@ -1949,32 +1952,31 @@ ea4	󷃐󷃖
 ea5	󷃑󷃗		
 ea6	󷃒󷃘		
 eak	󴥬		
+eam	󴥠		
+ean	󴥘		
+eau	󴥐		
 eak1	󸸭󸸱		
 eak2	󸸮󸸲		
 eak3	󸸯󸸳		
 eak4	󸸰󸸴		
-eam	󴥠		
 eam1	󷷭󷷳		
 eam2	󷷮󷷴		
 eam3	󷷯󷷵		
 eam4	󷷰󷷶		
 eam5	󷷱󷷷		
 eam6	󷷲󷷸		
-ean	󴥘		
 ean1	󶻭󶻳		
 ean2	󶻮󶻴		
 ean3	󶻯󶻵		
 ean4	󶻰󶻶		
 ean5	󶻱󶻷		
 ean6	󶻲󶻸		
-eau	󴥐		
 eau1	󵿭󵿳		
 eau2	󵿮󵿴		
 eau3	󵿯󵿵		
 eau4	󵿰󵿶		
 eau5	󵿱󵿷		
 eau6	󵿲󵿸		
-ei	󴥇	意唉衣依医铱	
 ei1	󴼍󴼓	意	
 ei2	󴼎󴼔	唉	
 ei3	󴼏󴼕	唉	
@@ -1986,14 +1988,12 @@ eik1	󸟭󸟱
 eik2	󸟮󸟲		
 eik3	󸟯󸟳		
 eik4	󸟰󸟴	亿益忆溢	
-em	󴥞	应樱婴瑛嘤缨	
 em1	󷨭󷨳	应	
 em2	󷨮󷨴		
 em3	󷨯󷨵		
 em4	󷨰󷨶	应樱婴瑛嘤缨璎鹦	
 em5	󷨱󷨷	影	
 em6	󷨲󷨸	影	
-en	󴥚	嗯尔耳而吴误	
 en1	󷊭󷊳	嗯	
 en2	󷊮󷊴	尔耳而吴误疑	
 en3	󷊯󷊵	嗯误蜈如吴儿而饵二	
@@ -2350,9 +2350,9 @@ fuem6	󷪒󷪘
 fuen1	󷌍󷌓		
 fuen2	󷌎󷌔		
 fuen3	󷌏󷌕		
-fuen4	󷌐󷌖	宽	
-fuen5	󷌑󷌗	款	
-fuen6	󷌒󷌘	宽	
+fuen4	󷌐󷌖		
+fuen5	󷌑󷌗		
+fuen6	󷌒󷌘		
 fueng1	󶦭󶦳		
 fueng2	󶦮󶦴		
 fueng3	󶦯󶦵		
@@ -2813,12 +2813,12 @@ guem3	󷬇󷬍
 guem4	󷬈󷬎		
 guem5	󷬉󷬏		
 guem6	󷬊󷬐		
-guen1	󷎅󷎋	罐灌贯鹳冠	
+guen1	󷎅󷎋		
 guen2	󷎆󷎌		
 guen3	󷎇󷎍		
-guen4	󷎈󷎎	官观棺倌涫冠	
-guen5	󷎉󷎏	管莞馆	
-guen6	󷎊󷎐	管官罐	
+guen4	󷎈󷎎		
+guen5	󷎉󷎏		
+guen6	󷎊󷎐		
 gueng1	󶨥󶨫		
 gueng2	󶨦󶨬		
 gueng3	󶨧󶨭		
@@ -3054,7 +3054,7 @@ hem6	󷬮󷬴	轻
 hen1	󷎩󷎯		
 hen2	󷎪󷎰		
 hen3	󷎫󷎱		
-hen4	󷎬󷎲	哼	
+hen4	󷎬󷎲		
 hen5	󷎭󷎳		
 hen6	󷎮󷎴		
 heng1	󶩉󶩏	庆罄謦	
@@ -3282,7 +3282,7 @@ huem6	󷬺󷭀
 huen1	󷎵󷎻		
 huen2	󷎶󷎼		
 huen3	󷎷󷎽		
-huen4	󷎾		
+huen4	󷎸󷎾		
 huen5	󷎹󷎿		
 huen6	󷎺󷏀		
 hueng1	󶩕󶩛		
@@ -3412,36 +3412,36 @@ i4	󸽰󸽶	于於芋淤瘀迂纡铱依医姨伊
 i5	󸽱󸽷	咦倚旖	
 i6	󸽲󸽸	咦	
 im	󴥝	厌堰盐丸延螈	
+in	󴥌	燕晏宴怨咽完	
+it	󴥥	乙咽噎越粤阅	
+iu	󴥍	要摇瑶窑遥谣	
 im1	󷡍󷡓	厌堰	
 im2	󷡎󷡔	盐丸延螈	
 im3	󷡏󷡕	檐盐延艳滟阎闫芫炎焱焰琰琰纨嫌螈	
 im4	󷡐󷡖	淹阉腌奄渊	
 im5	󷡑󷡗	淹掩奄丸魇偃堰	
 im6	󷡒󷡘	淹盐	
-in	󴥌	燕晏宴怨咽完	
 in1	󵡭󵡳	燕晏宴怨咽	
 in2	󵡮󵡴	完沿远元园院圆猿円员缘然燃	
 in3	󵡯󵡵	完然彦沿谚砚铅沅辕鼋园院元袁圆猿员现贤县弦轩悬炫泫眩铉玄宛延谚筵缘橼	
 in4	󵡰󵡶	烟咽焉嫣鄢燕胭冤鸳	
 in5	󵡱󵡷	演县衍砚苑婉宛菀琬惋阮朊沅	
 in6	󵡲󵡸	远院	
-it	󴥥	乙咽噎越粤阅	
 it1	󸘍󸘑	乙咽噎	腌
 it2	󸘎󸘒		
 it3	󸘏󸘓	越粤阅樾	
 it4	󸘐󸘔		
-iu	󴥍	要摇瑶窑遥谣	
 iu1	󵩍󵩓	要	
 iu2	󵩎󵩔	摇瑶窑遥谣	
 iu3	󵩏󵩕	摇姚尧瑶耀窑摇遥谣曜鹞鳐	
 iu4	󵩐󵩖	腰妖幺吆夭邀要	
 iu5	󵩑󵩗	妖鸢	
 iu6	󵩒󵩘	窑妖	
+iut	󴥩		
 iuk1	󸩭󸩱		
 iuk2	󸩮󸩲		
 iuk3	󸩯󸩳	页叶邺	
 iuk4	󸩰󸩴		
-iut	󴥩		
 ka1	󴩑󴩗	挂咖喀挎	
 ka2	󴩒󴩘		
 ka3	󴩓󴩙	咔	
@@ -4400,7 +4400,7 @@ mai5	󴵭󴵳
 mai6	󴵮󴵴		
 mak1	󸇕󸇙		
 mak2	󸇖󸇚		
-mak3	󸇗󸇛	物袜密蜜墨默陌脉没麦	
+mak3	󸇗󸇛	物袜密蜜墨默陌脉麦	
 mak4	󸇘󸇜	乜	
 mam1	󷚩󷚯	掹	
 mam2	󷚪󷚰	敏民盟悯闽黾璺泯抿愍	
@@ -4721,11 +4721,11 @@ muem4	󷩸󷩾
 muem5	󷩹󷩿		
 muem6	󷩺󷪀		
 muen1	󷋵󷋻		
-muen2	󷋶󷋼	门螨满	
-muen3	󷋷󷋽	扪们门闷瞒	
+muen2	󷋶󷋼		
+muen3	󷋷󷋽		
 muen4	󷋸󷋾		
-muen5	󷋹󷋿	门满	
-muen6	󷋺󷌀	门满	
+muen5	󷋹󷋿		
+muen6	󷋺󷌀		
 mueng1	󶦕󶦛		
 mueng2	󶦖󶦜		
 mueng3	󶦗󶦝		
@@ -4846,6 +4846,8 @@ muun3	󵱷󵱽
 muun4	󵱸󵱾		
 muun5	󵱹󵱿		
 muun6	󵱺󵲀		
+ng	󴥀		
+ny	󴥂		
 na1	󴨉󴨏	呐	
 na2	󴨊󴨐	拿	
 na3	󴨋󴨑	拿那娜呐	
@@ -4970,7 +4972,6 @@ neng3	󶧫󶧱	宁凝柠咛狞泞聍佞
 neng4	󶧬󶧲		
 neng5	󶧭󶧳	拧	
 neng6	󶧮󶧴		
-ng	󴥀		
 nga1	󴫭󴫳		
 nga2	󴫮󴫴	瓦牙雅芽讶衙	
 nga3	󴫯󴫵	衙牙	
@@ -5779,7 +5780,6 @@ nuun3	󵳗󵳝
 nuun4	󵳘󵳞		
 nuun5	󵳙󵳟		
 nuun6	󵳚󵳠		
-ny	󴥂		
 nya1	󴬝󴬣		
 nya2	󴬞󴬤		
 nya3	󴬟󴬥	廿	
@@ -6253,6 +6253,10 @@ o4	󴭐󴭖	哦噢喔屙
 o5	󴭑󴭗	哦噢	
 o6	󴭒󴭘	哦噢	
 oa	󴥗		
+oi	󴥓	爱瑷哀	
+om	󴥟		
+on	󴥖	㧬	
+ou	󴥋	奥襖墺澳懊噢	
 oa1	󶴍󶴓		
 oa2	󶴎󶴔		
 oa3	󶴏󶴕		
@@ -6264,21 +6268,18 @@ oak1	󸳭󸳱	恶
 oak2	󸳮󸳲		
 oak3	󸳯󸳳		
 oak4	󸳰󸳴		
-oi	󴥓	爱瑷哀	
 oi1	󶖍󶖓	爱瑷	
 oi2	󶖎󶖔		
 oi3	󶖏󶖕		
 oi4	󶖐󶖖	哀	
 oi5	󶖑󶖗		
 oi6	󶖒󶖘		
-om	󴥟		
 om1	󷰍󷰓		
 om2	󷰎󷰔		
 om3	󷰏󷰕		
 om4	󷰐󷰖		
 om5	󷰑󷰗		
 om6	󷰒󷰘		
-on	󴥖	㧬	
 on1	󶬭󶬳		
 on2	󶬮󶬴		
 on3	󶬯󶬵		
@@ -6292,7 +6293,6 @@ ong3	󶝯󶝵
 ong4	󶝰󶝶	安胺铵桉鮟鞍氨洝侒肮盎	
 ong5	󶝱󶝷	暗闇	
 ong6	󶝲󶝸	鞍	
-ou	󴥋	奥襖墺澳懊噢	
 ou1	󵚍󵚓	奥襖墺澳懊	
 ou2	󵚎󵚔	噢	
 ou3	󵚏󵚕	噢	
@@ -6300,6 +6300,7 @@ ou4	󵚐󵚖	噢
 ou5	󵚑󵚗	噢	
 ou6	󵚒󵚘	噢	
 oui	󴥒		
+ouk	󴥨	屋	
 oui1	󶎭󶎳		
 oui2	󶎮󶎴		
 oui3	󶎯󶎵		
@@ -6311,7 +6312,6 @@ ouik1	󸮭󸮱
 ouik2	󸮮󸮲		
 ouik3	󸮯󸮳		
 ouik4	󸮰󸮴		
-ouk	󴥨	屋	
 ouk1	󸤭󸤱		
 ouk2	󸤮󸤲		
 ouk3	󸤯󸤳		
@@ -6656,12 +6656,12 @@ puem3	󷩟󷩥
 puem4	󷩠󷩦		
 puem5	󷩡󷩧		
 puem6	󷩢󷩨		
-puen1	󷋝󷋣	判	
-puen2	󷋞󷋤	盘磐	
-puen3	󷋟󷋥	盘磐蟠蹒盤槃跘	
-puen4	󷋠󷋦	番潘	
-puen5	󷋡󷋧	盆	
-puen6	󷋢󷋨	盆	
+puen1	󷋝󷋣		
+puen2	󷋞󷋤		
+puen3	󷋟󷋥		
+puen4	󷋠󷋦		
+puen5	󷋡󷋧		
+puen6	󷋢󷋨		
 pueng1	󶥽󶦃		
 pueng2	󶥾󶦄		
 pueng3	󶥿󶦅		
@@ -6782,6 +6782,7 @@ puun3	󵱟󵱥
 puun4	󵱠󵱦		
 puun5	󵱡󵱧		
 puun6	󵱢󵱨		
+sr	󴥁		
 sa1	󴪱󴪷	挲	
 sa2	󴪲󴪸		
 sa3	󴪳󴪹		
@@ -7004,7 +7005,6 @@ souk1	󸨅󸨉
 souk2	󸨆󸨊		
 souk3	󸨇󸨋	熟属淑蜀赎孰塾	
 souk4	󸨈󸨌	叔	
-sr	󴥁		
 sra1	󴬅󴬋		
 sra2	󴬆󴬌		
 sra3	󴬇󴬍		
@@ -8188,13 +8188,13 @@ u4	󹅐󹅖	污乌呜邬坞钨
 u5	󹅑󹅗		
 u6	󹅒󹅘	芋	
 un	󴥎	援换唤桓奂缓	
+ut	󴥦		
 un1	󵰭󵰳		
 un2	󵰮󵰴		
 un3	󵰯󵰵	援换唤桓奂缓	
 un4	󵰰󵰶		
 un5	󵰱󵰷	碗腕豌皖捥	
 un6	󵰲󵰸	碗	
-ut	󴥦		
 ut1	󸝍󸝑		
 ut2	󸝎󸝒		
 ut3	󸝏󸝓		
@@ -8313,9 +8313,9 @@ wem5	󷮥󷮫
 wem6	󷮦󷮬		
 wen1	󷐡󷐧		
 wen2	󷐢󷐨		
-wen3	󷐣󷐩	援换唤桓奂缓	
+wen3	󷐣󷐩		
 wen4	󷐤󷐪		
-wen5	󷐥󷐫	碗腕豌皖捥	
+wen5	󷐥󷐫		
 wen6	󷐦󷐬		
 weng1	󶫁󶫇		
 weng2	󶫂󶫈	永嵘荣蝾	
