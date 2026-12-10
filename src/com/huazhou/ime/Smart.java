@@ -170,13 +170,16 @@ public class Smart {
     private static final class State {
         final double score;
         final String glyph;
+        /** 这一路的汉字写法；中间有一段没有汉字就整条作废（null）。 */
+        final String hz;
         final int prevPos;
         final int prevIdx;
         final int sylls;
 
-        State(double score, String glyph, int prevPos, int prevIdx, int sylls) {
+        State(double score, String glyph, String hz, int prevPos, int prevIdx, int sylls) {
             this.score = score;
             this.glyph = glyph;
+            this.hz = hz;
             this.prevPos = prevPos;
             this.prevIdx = prevIdx;
             this.sylls = sylls;
@@ -190,7 +193,7 @@ public class Smart {
         int n = buf.length();
         List<List<State>> best = new ArrayList<>(n + 1);
         for (int i = 0; i <= n; i++) best.add(new ArrayList<State>(K));
-        best.get(0).add(new State(0, "", -1, -1, 0));
+        best.get(0).add(new State(0, "", "", -1, -1, 0));
 
         for (int pos = 0; pos < n; pos++) {
             List<State> states = best.get(pos);
@@ -209,7 +212,9 @@ public class Smart {
                         int sylls = syllablesInWord(w.pron);
                         double sc = 2 + 0.8 * w.weight + 1.5 * sylls
                                 + 2.0 * ctxScore(prev, w.glyphs);
-                        push(best.get(pos + len), new State(sc + st.score, st.glyph + w.glyphs, pos, si, st.sylls + sylls));
+                        // 词本身带汉字就直接用，比后面逐字猜准得多
+                        String nhz = (st.hz == null || w.chinese == null) ? null : st.hz + w.chinese;
+                        push(best.get(pos + len), new State(sc + st.score, st.glyph + w.glyphs, nhz, pos, si, st.sylls + sylls));
                     }
                 }
                 // 单字：一个音节一个字形
@@ -220,7 +225,9 @@ public class Smart {
                     String g = dict.firstGlyph(sub);
                     if (g == null) continue;
                     double sc = 1 + 1.2 * ctx.unigram(g) + 2.0 * ctxScore(prev, g);
-                    push(best.get(pos + len), new State(sc + st.score, st.glyph + g, pos, si, st.sylls + 1));
+                    String hzc = bestHanzi(sub, lastChar(st.hz));
+                    String nhz = (st.hz == null || hzc == null) ? null : st.hz + hzc;
+                    push(best.get(pos + len), new State(sc + st.score, st.glyph + g, nhz, pos, si, st.sylls + 1));
                 }
             }
         }
@@ -231,7 +238,8 @@ public class Smart {
             if (added >= MAX_SENTENCE) break;
             if (st.glyph.isEmpty() || st.sylls < 2) continue;
             out.add(new Dict.Item("整句", st.glyph, 0, Dict.KIND_SENTENCE, null, 0, false));
-            String hz = toHanziByContext(st.glyph, lastGlyph);
+            String hz = st.hz;
+            if (hz == null || hz.isEmpty()) hz = toHanziByContext(st.glyph, lastGlyph);
             if (!hz.equals(st.glyph)) {
                 out.add(new Dict.Item("整句·汉", hz, 0, Dict.KIND_SENTENCE, null, 0, false));
             }
@@ -341,6 +349,34 @@ public class Smart {
             prev = best;
         }
         return sb.toString();
+    }
+
+    /** 取一串汉字里的最后一个字，给下一个字的搭配打分用。 */
+    private static String lastChar(String s) {
+        if (s == null || s.isEmpty()) return null;
+        int cp = s.codePointBefore(s.length());
+        return new String(Character.toChars(cp));
+    }
+
+    /** 在同一个音节的多个汉字里，挑跟上一个字最搭的那个；没有上下文就取最常用的。 */
+    private String bestHanzi(String syl, String prevHz) {
+        java.util.List<String> opts = dict.hanziOptions(syl);
+        if (opts.isEmpty()) return dict.firstHanzi(syl);
+        String best = opts.get(0);
+        int bestScore = Integer.MIN_VALUE;
+        for (int i = 0; i < opts.size(); i++) {
+            String opt = opts.get(i);
+            int score = Math.max(0, 8 - i);
+            if (prevHz != null && !prevHz.isEmpty()) {
+                score += 3 * Math.min(4, dict.hanziBigram(prevHz, opt) / 80);
+                score += 2 * Math.min(9, ctx.hanziBigram(prevHz, opt));
+            }
+            if (score > bestScore) {
+                bestScore = score;
+                best = opt;
+            }
+        }
+        return best;
     }
 
     private static void push(List<State> list, State s) {

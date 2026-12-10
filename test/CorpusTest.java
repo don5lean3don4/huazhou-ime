@@ -30,7 +30,7 @@ public class CorpusTest {
         check(d.wordCount() > 30000, "语料词数 " + d.wordCount());
         check(!d.wordsForPron("m3-koi4").isEmpty(), "粤语「唔该」未加载");
         check(!d.wordsForPron("mou5-man3-tae2").isEmpty(), "粤语「冇问题」未加载");
-        check(!d.wordsForPron("nei2-hou1").isEmpty(), "普通话「您好」未加载");
+        check(!d.wordsForPron("nei2-hou5").isEmpty(), "普通话「您好」未加载");
         check("冇".equals(d.firstHanzi("mou5")), "mou5 首字不是冇：" + d.firstHanzi("mou5"));
         check("嘅".equals(d.firstHanzi("ge3")), "ge3 首字不是嘅：" + d.firstHanzi("ge3"));
         check("嚟".equals(d.firstHanzi("lei4")), "lei4 首字不是嚟：" + d.firstHanzi("lei4"));

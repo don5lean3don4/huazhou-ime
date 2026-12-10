@@ -2,7 +2,10 @@ package com.huazhou.ime;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Handler;
 import android.text.TextUtils;
@@ -91,6 +94,8 @@ public class ImeView extends LinearLayout {
     private int BG_TOP = 0xFFF7F9FC;
     private int BG_BOTTOM = 0xFFE8EEF5;
     private int BAR_BG = 0xFFEDF2F8;
+    private int CAND_BG = 0x00000000;
+    private int CAND_HL = 0xFFE8F0FE;
     private boolean darkTheme;
     private int accentMode;
 
@@ -144,26 +149,26 @@ public class ImeView extends LinearLayout {
         applyPalette(Appearance.isDark(ctx));
         setOrientation(VERTICAL);
         setBackground(pageBackground());
-        setPadding(px(4), px(4), px(4), px(8));
+        setPadding(px(6), px(6), px(6), px(8));
 
         // ---------------- 候选栏 ----------------
         LinearLayout bar = new LinearLayout(ctx);
         bar.setOrientation(HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(box(BAR_BG, 14));
-        bar.setPadding(px(4), px(2), px(4), px(2));
-        bar.setLayoutParams(new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, px(62)));
+        bar.setBackground(box(BAR_BG, 16));
+        bar.setPadding(px(5), px(3), px(5), px(3));
+        bar.setLayoutParams(new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, px(54)));
 
         bufferView = new TextView(ctx);
-        bufferView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        bufferView.setTextColor(TEXT);
+        bufferView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        bufferView.setTextColor(ACCENT_TEXT);
         bufferView.setGravity(Gravity.CENTER);
         bufferView.setSingleLine(true);
         bufferView.setEllipsize(TextUtils.TruncateAt.START);
         bufferView.setIncludeFontPadding(false);
-        bufferView.setBackground(touchable(KEY, PRESSED, 10));
+        bufferView.setBackground(touchable(ACCENT_SOFT, PRESSED, 11));
         bufferView.setOnClickListener(v -> cb.onClearBuffer());
-        bar.addView(bufferView, new LinearLayout.LayoutParams(px(56), px(44)));
+        bar.addView(bufferView, new LinearLayout.LayoutParams(px(64), px(40)));
 
         HorizontalScrollView scroll = new HorizontalScrollView(ctx);
         scroll.setHorizontalScrollBarEnabled(false);
@@ -187,7 +192,7 @@ public class ImeView extends LinearLayout {
         wordScroll = new HorizontalScrollView(ctx);
         wordScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
-                LayoutParams.MATCH_PARENT, px(46));
+                LayoutParams.MATCH_PARENT, px(40));
         wlp.bottomMargin = px(4);
         wordScroll.setLayoutParams(wlp);
         wordScroll.setBackground(box(BAR_BG, 12));
@@ -346,11 +351,11 @@ public class ImeView extends LinearLayout {
         r.setOrientation(HORIZONTAL);
         for (int t = 1; t <= 6; t++) {
             final String tone = String.valueOf(t);
-            TextView k = key(tone, KEY_TONE, TAB_TEXT, 18);
+            TextView k = key(tone, KEY_TONE, ACCENT_TEXT, 17);
             k.setTypeface(Typeface.DEFAULT_BOLD);
             k.setOnClickListener(v -> cb.onTone(tone));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(38 * keyScale), 1f);
-            lp.setMargins(px(3), px(2), px(3), px(2));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(36 * keyScale), 1f);
+            lp.setMargins(px(3), px(3), px(3), px(4));
             r.addView(k, lp);
         }
         return r;
@@ -385,7 +390,7 @@ public class ImeView extends LinearLayout {
         LinearLayout cell = new LinearLayout(getContext());
         cell.setOrientation(VERTICAL);
         cell.setGravity(Gravity.CENTER);
-        cell.setBackground(touchable(KEY, PRESSED, 9));
+        cell.setBackground(touchableKey(KEY, PRESSED, 12));
         lift(cell, 1.0f);
         haptic(cell);
 
@@ -469,7 +474,7 @@ public class ImeView extends LinearLayout {
         k.setText(s);
         k.setTextColor(TEXT);
         k.setGravity(Gravity.CENTER);
-        k.setBackground(touchable(KEY, PRESSED, 9));
+        k.setBackground(touchableKey(KEY, PRESSED, 12));
         k.setIncludeFontPadding(false);
         lift(k, 1.0f);
         int cps = s.codePointCount(0, s.length());
@@ -804,10 +809,10 @@ public class ImeView extends LinearLayout {
                     || it.kind == Dict.KIND_USERWORD || it.kind == Dict.KIND_SAVE
                     || it.kind == Dict.KIND_HANZI_PREDICT
                     || it.kind == Dict.KIND_HANZI_WORD_PREDICT) {
-                wordRow.addView(chip(it, true));
+                wordRow.addView(chip(it, true, words == 0));
                 words++;
             } else {
-                candidateRow.addView(chip(it, false));
+                candidateRow.addView(chip(it, false, shown == 1));
             }
         }
         wordScroll.setVisibility(words > 0 ? VISIBLE : GONE);
@@ -817,7 +822,7 @@ public class ImeView extends LinearLayout {
         wordScroll.scrollTo(0, 0);
     }
 
-    private View chip(final Dict.Item it, boolean compact) {
+    private View chip(final Dict.Item it, boolean compact, boolean first) {
         LinearLayout cell = new LinearLayout(getContext());
         cell.setOrientation(VERTICAL);
         cell.setGravity(Gravity.CENTER);
@@ -897,9 +902,10 @@ public class ImeView extends LinearLayout {
                 break;
         }
 
-        cell.setBackground(touchable(bg, darken(bg, 0.12f), 9));
-        cell.setElevation(pxf(0.5f));
-        cell.setPadding(px(compact ? 5 : 7), px(compact ? 1 : 2), px(compact ? 5 : 7), px(1));
+        // 候选不再一块一块上色：默认透明，只给第一个候选一层强调色底
+        cell.setBackground(first ? solidBox(CAND_HL, 11)
+                : touchable(CAND_BG, PRESSED, 11));
+        cell.setPadding(px(compact ? 7 : 9), px(compact ? 1 : 2), px(compact ? 7 : 9), px(2));
 
         TextView g = new TextView(getContext());
         g.setText(it.glyph);
@@ -916,14 +922,14 @@ public class ImeView extends LinearLayout {
 
         TextView l = new TextView(getContext());
         l.setText(it.star ? "★ " + label : label);
-        l.setTextSize(TypedValue.COMPLEX_UNIT_SP, compact ? 8.2f : 9.0f);
-        l.setTextColor(labelColor);
+        l.setTextSize(TypedValue.COMPLEX_UNIT_SP, compact ? 8.0f : 8.8f);
+        l.setTextColor(first ? ACCENT_TEXT : MUTED);
         l.setGravity(Gravity.CENTER);
         l.setIncludeFontPadding(false);
         cell.addView(l);
 
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, px(compact ? 38 : 52));
-        lp.rightMargin = px(4);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, px(compact ? 34 : 50));
+        lp.rightMargin = px(2);
         cell.setLayoutParams(lp);
         cell.setOnClickListener(v -> cb.onCandidateItem(it));
         return cell;
@@ -934,77 +940,81 @@ public class ImeView extends LinearLayout {
     private void applyPalette(boolean dark) {
         darkTheme = dark;
         if (!dark) {
-            BG_TOP = 0xFFF8FAFC;
-            BG_BOTTOM = 0xFFE7EDF5;
-            BAR_BG = 0xFFEDF2F8;
+            // 宣纸：近白底 + 极浅冷灰层次，键帽靠阴影出体积
+            BG_TOP = 0xFFF8F9FB;
+            BG_BOTTOM = 0xFFEDF0F4;
+            BAR_BG = 0xFFFFFFFF;
             KEY = 0xFFFFFFFF;
-            KEY_ALT = 0xFFE9EFF7;
-            KEY_FUNC = 0xFFD8E2EE;
-            WORD_BG = 0xFFFFF4E2;
-            HANZI_BG = 0xFFE5F0FC;
-            HANZI_TEXT = 0xFF35658F;
-            GLOSS_BG = 0xFFEDF2F7;
-            GLOSS_TEXT = 0xFF66707D;
-            WORD_TEXT = 0xFF93631E;
-            PREDICT_BG = 0xFFE2F2E8;
-            PREDICT_TEXT = 0xFF36754F;
-            SENTENCE_BG = 0xFFE5EDF9;
-            SENTENCE_TEXT = 0xFF335A88;
-            USER_BG = 0xFFFFE6BE;
-            USER_TEXT = 0xFF7F5310;
-            SAVE_BG = 0xFFE0E8F1;
-            SAVE_TEXT = 0xFF3D5168;
-            TEXT = 0xFF1B2129;
-            MUTED = 0xFF6A7480;
-            PRESSED = 0xFFBAD0E8;
+            KEY_ALT = 0xFFF3F5F8;
+            KEY_FUNC = 0xFFE9EDF2;
+            WORD_BG = 0xFFF1F4F9;
+            HANZI_BG = 0xFFF0F4FA;
+            HANZI_TEXT = 0xFF4A6B8F;
+            GLOSS_BG = 0xFFF3F4F6;
+            GLOSS_TEXT = 0xFF7C838C;
+            WORD_TEXT = 0xFF5E6B7A;
+            PREDICT_BG = 0xFFF0F6F2;
+            PREDICT_TEXT = 0xFF4D7A64;
+            SENTENCE_BG = 0xFFF1F4F9;
+            SENTENCE_TEXT = 0xFF4A6484;
+            USER_BG = 0xFFF7F1E6;
+            USER_TEXT = 0xFF7A6746;
+            SAVE_BG = 0xFFF1F3F7;
+            SAVE_TEXT = 0xFF5A6470;
+            TEXT = 0xFF15181C;
+            MUTED = 0xFF868D96;
+            PRESSED = 0xFFD8E3F3;
             ENTER_TEXT = 0xFFFFFFFF;
         } else {
-            BG_TOP = 0xFF171C23;
-            BG_BOTTOM = 0xFF0B0E12;
-            BAR_BG = 0xFF191F27;
-            KEY = 0xFF252C35;
-            KEY_ALT = 0xFF303844;
-            KEY_FUNC = 0xFF3A4452;
-            WORD_BG = 0xFF3A2E1D;
-            HANZI_BG = 0xFF1E3143;
-            HANZI_TEXT = 0xFF9CC8EE;
-            GLOSS_BG = 0xFF2A313B;
-            GLOSS_TEXT = 0xFFA8B3BF;
-            WORD_TEXT = 0xFFE5B66C;
-            PREDICT_BG = 0xFF1F382C;
-            PREDICT_TEXT = 0xFF93D2AC;
-            SENTENCE_BG = 0xFF1F2C3E;
-            SENTENCE_TEXT = 0xFFA7C6E8;
-            USER_BG = 0xFF3B2B15;
-            USER_TEXT = 0xFFE5B66C;
-            SAVE_BG = 0xFF2B3541;
-            SAVE_TEXT = 0xFFC6D0DB;
-            TEXT = 0xFFECF0F4;
-            MUTED = 0xFF98A3AF;
-            PRESSED = 0xFF476A8C;
+            // 墨玉：石墨底 + 低饱和键帽，只有强调色一处亮
+            BG_TOP = 0xFF15181D;
+            BG_BOTTOM = 0xFF0A0C10;
+            BAR_BG = 0xFF1A1E24;
+            KEY = 0xFF262A31;
+            KEY_ALT = 0xFF1F232A;
+            KEY_FUNC = 0xFF2C313A;
+            WORD_BG = 0xFF232830;
+            HANZI_BG = 0xFF232A33;
+            HANZI_TEXT = 0xFF9FC0E2;
+            GLOSS_BG = 0xFF242A31;
+            GLOSS_TEXT = 0xFF9AA4B0;
+            WORD_TEXT = 0xFFAEB8C4;
+            PREDICT_BG = 0xFF212A26;
+            PREDICT_TEXT = 0xFF9BC7AE;
+            SENTENCE_BG = 0xFF222932;
+            SENTENCE_TEXT = 0xFFA9BED6;
+            USER_BG = 0xFF2E2A22;
+            USER_TEXT = 0xFFD9C39B;
+            SAVE_BG = 0xFF262C34;
+            SAVE_TEXT = 0xFFBFC9D4;
+            TEXT = 0xFFF1F4F8;
+            MUTED = 0xFF98A1AC;
+            PRESSED = 0xFF3B4C63;
             ENTER_TEXT = 0xFFFFFFFF;
         }
+        CAND_BG = 0x00000000;
         applyAccent(dark);
     }
 
     private void applyAccent(boolean dark) {
         if (accentMode == Appearance.ACCENT_JADE) {
-            ACCENT = dark ? 0xFF3E8873 : 0xFF2F8A76;
-            ACCENT_SOFT = dark ? 0xFF1B3F37 : 0xFFD9F0E8;
-            ACCENT_TEXT = dark ? 0xFFA9D9CE : 0xFF236A5A;
+            ACCENT = dark ? 0xFF4FC3AC : 0xFF12907A;
+            ACCENT_SOFT = dark ? 0xFF16332E : 0xFFE2F4F0;
+            ACCENT_TEXT = dark ? 0xFFA9E0D4 : 0xFF0C6B5B;
         } else if (accentMode == Appearance.ACCENT_AMBER) {
-            ACCENT = dark ? 0xFFA36A2C : 0xFFC47A32;
-            ACCENT_SOFT = dark ? 0xFF46301B : 0xFFFBE8D2;
-            ACCENT_TEXT = dark ? 0xFFF0C48E : 0xFF8A5218;
+            ACCENT = dark ? 0xFFE0A468 : 0xFFC07A2E;
+            ACCENT_SOFT = dark ? 0xFF33261A : 0xFFFBEEE0;
+            ACCENT_TEXT = dark ? 0xFFF0C89B : 0xFF8A5316;
         } else {
-            ACCENT = dark ? 0xFF44749F : 0xFF3D6FB4;
-            ACCENT_SOFT = dark ? 0xFF24384E : 0xFFDCE8FA;
-            ACCENT_TEXT = dark ? 0xFFBBD5F2 : 0xFF2A5A8F;
+            ACCENT = dark ? 0xFF6EA8FF : 0xFF2F6BE0;
+            ACCENT_SOFT = dark ? 0xFF1B2A42 : 0xFFE8F0FE;
+            ACCENT_TEXT = dark ? 0xFFBBD5FF : 0xFF1F55BC;
         }
-        KEY_TONE = ACCENT_SOFT;
-        KEY_TAB = ACCENT_SOFT;
-        KEY_ON = ACCENT_SOFT;
+        KEY_TONE = blend(KEY, ACCENT, dark ? 0.16f : 0.10f);
+        KEY_TAB = blend(BAR_BG, ACCENT, 0.07f);
+        KEY_ON = blend(KEY, ACCENT, dark ? 0.24f : 0.16f);
         TAB_TEXT = ACCENT_TEXT;
+        CAND_HL = blend(BAR_BG, ACCENT, dark ? 0.22f : 0.11f);
         // 暖砂的白字对比度偏低，浅色模式改用深棕字
         ENTER_TEXT = (accentMode == Appearance.ACCENT_AMBER && !dark) ? 0xFF3A2408 : 0xFFFFFFFF;
     }
@@ -1035,7 +1045,7 @@ public class ImeView extends LinearLayout {
         k.setTextColor(fg);
         k.setGravity(Gravity.CENTER);
         k.setIncludeFontPadding(false);
-        k.setBackground(touchable(bg, PRESSED, 9));
+        k.setBackground(touchableKey(bg, PRESSED, 12));
         k.setClickable(true);
         lift(k, 1.0f);
         haptic(k);
@@ -1062,7 +1072,7 @@ public class ImeView extends LinearLayout {
 
     private LinearLayout.LayoutParams keyLp(float weight) {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(50 * keyScale), weight);
-        lp.setMargins(px(2), px(2), px(2), px(3));
+        lp.setMargins(px(3), px(3), px(3), px(3));
         return lp;
     }
 
@@ -1153,24 +1163,52 @@ public class ImeView extends LinearLayout {
     private StateListDrawable touchable(int normal, int pressed, float radiusDp) {
         StateListDrawable sd = new StateListDrawable();
         sd.addState(new int[]{android.R.attr.state_pressed}, solidBox(pressed, radiusDp));
+        sd.addState(new int[]{}, flatBox(normal, radiusDp));
+        return sd;
+    }
+
+    /** 键帽专用：底下垫一层暗影，按下时整块压平，做出「按下去」的手感。 */
+    private StateListDrawable touchableKey(int normal, int pressed, float radiusDp) {
+        StateListDrawable sd = new StateListDrawable();
+        sd.addState(new int[]{android.R.attr.state_pressed}, solidBox(pressed, radiusDp));
         sd.addState(new int[]{}, keyBox(normal, radiusDp));
         return sd;
     }
 
     /** 键盘底板：上浅下深的轻微渐变，比整块纯色更有层次。 */
     private GradientDrawable pageBackground() {
-        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{BG_TOP, BG_BOTTOM});
+        float r = pxf(18);
+        g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        g.setStroke(px(1), darkTheme ? 0x22FFFFFF : 0x12000000);
+        return g;
     }
 
-    /** 键帽：上沿提亮、下沿压暗，加 1dp 描边，做出轻微立体感。 */
-    private GradientDrawable keyBox(int color, float radiusDp) {
-        int top = lighten(color, darkTheme ? 0.06f : 0.07f);
-        int bottom = darken(color, darkTheme ? 0.10f : 0.06f);
+    /** 键帽：上高光、下压暗，背后 2.5dp 暗影，形成有厚度的立体键。 */
+    private Drawable keyBox(int color, float radiusDp) {
+        int top = lighten(color, darkTheme ? 0.10f : 0.035f);
+        int bottom = darken(color, darkTheme ? 0.06f : 0.035f);
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{top, bottom});
+        face.setCornerRadius(pxf(radiusDp));
+        face.setStroke(px(1), strokeFor(color));
+        GradientDrawable shade = new GradientDrawable();
+        shade.setColor(darkTheme ? 0x5C000000 : 0x20000000);
+        shade.setCornerRadius(pxf(radiusDp));
+        Drawable shadeIn = new InsetDrawable(shade, px(1), px(2.5f), px(1), 0);
+        Drawable faceIn = new InsetDrawable(face, 0, 0, 0, px(2.5f));
+        return new LayerDrawable(new Drawable[]{shadeIn, faceIn});
+    }
+
+    /** 平面底：候选、标签页这类不需要厚度的块。 */
+    private GradientDrawable flatBox(int color, float radiusDp) {
+        int top = lighten(color, darkTheme ? 0.05f : 0.02f);
+        int bottom = darken(color, darkTheme ? 0.05f : 0.02f);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{top, bottom});
         g.setCornerRadius(pxf(radiusDp));
-        g.setStroke(px(1), strokeFor(color));
+        if (color >>> 24 != 0) g.setStroke(px(1), strokeFor(color));
         return g;
     }
 
