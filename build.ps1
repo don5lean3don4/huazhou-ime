@@ -35,7 +35,7 @@ Invoke-Native "$bt\aapt2.exe" @(
     '--manifest', "$root\AndroidManifest.xml", '-R', "$build\res.zip",
     '-A', "$root\assets", '--java', "$build\gen",
     '--min-sdk-version', '21', '--target-sdk-version', '34',
-    '--version-code', '46', '--version-name', '9.23.2', '--auto-add-overlay'
+    '--version-code', '47', '--version-name', '9.23.3', '--auto-add-overlay'
 ) | Out-Null
 
 Write-Host '[3/6] javac'
@@ -63,9 +63,9 @@ if (-not (Test-Path $ks)) {
 Invoke-Native "$bt\apksigner.bat" @(
     'sign', '--ks', $ks, '--ks-key-alias', 'androiddebugkey',
     '--ks-pass', 'pass:android', '--key-pass', 'pass:android',
-    '--out', "$build\huazhou-ime-v9.23.2.apk", "$build\aligned.apk"
+    '--out', "$build\huazhou-ime-v9.23.3.apk", "$build\aligned.apk"
 ) | Out-Null
 
-Invoke-Native "$bt\apksigner.bat" @('verify', '--print-certs', "$build\huazhou-ime-v9.23.2.apk") | ForEach-Object { Write-Host $_ }
-Write-Host "APK => $build\huazhou-ime-v9.23.2.apk" -ForegroundColor Green
-Get-Item "$build\huazhou-ime-v9.23.2.apk" | Select-Object Name, Length
+Invoke-Native "$bt\apksigner.bat" @('verify', '--print-certs', "$build\huazhou-ime-v9.23.3.apk") | ForEach-Object { Write-Host $_ }
+Write-Host "APK => $build\huazhou-ime-v9.23.3.apk" -ForegroundColor Green
+Get-Item "$build\huazhou-ime-v9.23.3.apk" | Select-Object Name, Length
