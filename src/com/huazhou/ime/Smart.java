@@ -237,11 +237,19 @@ public class Smart {
         for (State st : finals) {
             if (added >= MAX_SENTENCE) break;
             if (st.glyph.isEmpty() || st.sylls < 2) continue;
-            out.add(new Dict.Item("整句", st.glyph, 0, Dict.KIND_SENTENCE, null, 0, false));
             String hz = st.hz;
+            boolean fromWord = hz != null && !hz.isEmpty();
             if (hz == null || hz.isEmpty()) hz = toHanziByContext(st.glyph, lastGlyph);
-            if (!hz.equals(st.glyph)) {
+            // 整串正好命中语料里的词时，先把「汉字写法」摆第一，别让逐字猜的
+            // 师入法挡在输入法前面；化州文字形仍保留在第二个候选。
+            if (fromWord && !hz.equals(st.glyph)) {
                 out.add(new Dict.Item("整句·汉", hz, 0, Dict.KIND_SENTENCE, null, 0, false));
+                out.add(new Dict.Item("整句", st.glyph, 0, Dict.KIND_SENTENCE, null, 0, false));
+            } else {
+                out.add(new Dict.Item("整句", st.glyph, 0, Dict.KIND_SENTENCE, null, 0, false));
+                if (!hz.equals(st.glyph)) {
+                    out.add(new Dict.Item("整句·汉", hz, 0, Dict.KIND_SENTENCE, null, 0, false));
+                }
             }
             added++;
         }
