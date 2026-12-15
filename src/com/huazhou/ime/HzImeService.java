@@ -72,7 +72,7 @@ public class HzImeService extends InputMethodService implements ImeView.Callback
         } catch (Exception e) {
             dict = new Dict(null, null, null, null);
         }
-        hzFont = Typeface.createFromAsset(getAssets(), "hzfont.ttf");
+        hzFont = Fonts.load(this);
         themeMode = Appearance.mode(this);
         lastDark = Appearance.isDark(this);
         keyHeightMode = Appearance.keyHeight(this);

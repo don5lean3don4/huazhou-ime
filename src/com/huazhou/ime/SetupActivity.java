@@ -40,7 +40,7 @@ public class SetupActivity extends Activity {
         super.onCreate(savedInstanceState);
         d = getResources().getDisplayMetrics().density;
         try {
-            hzFont = Typeface.createFromAsset(getAssets(), "hzfont.ttf");
+            hzFont = Fonts.load(this);
         } catch (Exception ignored) {
         }
 

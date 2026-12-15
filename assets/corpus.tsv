@@ -849,7 +849,7 @@ fong4-hean1	󶟄󶿩	46	方向
 mou2-lan3	󵛊󵆣	46	无论
 si2-kei2	󹂲󴿲	46	时期
 gang1-ga4	󵎙󴨼	46	更加
-gang1-sran4	󵎙󵊈	46	更新
+gang4-sran4	󵎜󵊈	80	更新
 droui1-zon4	󶕵󶱄	46	最终
 gei4-kau1	󴿜󷕱	46	机构
 ceik3-mak3	󸢷󸇗	46	植物
@@ -1353,6 +1353,7 @@ goi5-meng2	󶙝󶦊	43	改名
 zem1-tae5	󷭁󶉕	43	政体
 sou1-goui1	󵟑󶑹	43	数据
 sou1-lean2	󵟑󶾢	43	数量
+man3-tei3	󵄪󴾓	60	文字
 man2-tei3	󵄪󴾓	43	文字
 man2-hat3	󵄪󸎗	43	文学
 mem2-nyak3	󷩪󸋏	43	明日
@@ -2149,6 +2150,7 @@ fu1-drei5	󹅽󵃙	40	裤子
 gat1-seik4	󸍵󸣈	40	角色
 lan3-man2	󵆣󵄪	40	论文
 cit1-si4	󸛕󹂴	40	设施
+tei3-tiu2	󴾓󵫒	60	词条
 tei2-tiu2	󴾒󵫒	40	词条
 dang1-sang4	󵌹󵐔	40	诞生
 m2-man2	󷿎󵄪	40	语文
@@ -9516,6 +9518,7 @@ gei4-hai3-fa1	󴿜󴸫󴧁	29	机械化
 gei4-yeik3	󴿜󸣗	29	机翼
 gei4-nan2	󴿜󵆊	29	机能
 sat1-sean4	󸏅󷀴	29	杀伤
+kin3-hang3	󵥒󵏋	50	权限
 kin2-hang3	󵥒󵏋	29	权限
 gong4-drei5	󶠼󵃙	29	杆子
 lei2-man2-srau1	󴿂󵄪󷘥	29	李文秀
@@ -28022,7 +28025,7 @@ am1-sriu1	󷙭󵯥	21	暗笑
 am1-hon2-seik4	󷙭󶰪󸣈	21	暗红色
 kouk4-pai2	󸧈󴵒	21	曲牌
 kouk4-srin1-mei2	󸧈󵨅󴽊	21	曲线美
-gang1-sran4-un3-doi3	󵎙󵊈󵰯󶗻	21	更新换代
+gang4-sran4-un3-doi3	󵎜󵊈󵰯󶗻	21	更新换代
 dran4-srim4	󵊸󷧨	21	曾孙
 tae1-tin4-hang2-dou3	󶉑󵣴󵏊󵛻	21	替天行道
 droui1-dai3-fa1	󶕵󴶛󴧁	21	最大化
@@ -33577,6 +33580,7 @@ toui1-fun5	󶐱󵲅	60	退款
 yau4-wae3-gin1	󷗬󶍃󵤹	60	优惠券
 sau4-fun5-ma2	󷗔󵲅󴦪	60	收款码
 fu3-fun5-ma2	󹅿󵲅󴦪	60	付款码
+lei3-srin1	󴿃󵨅	70	离线
 lei2-srin1	󴿂󵨅	60	离线
 doi3-gei4	󶗻󴿜	60	待机
 gai5-at1	󴷽󸋭	60	解压
@@ -33667,6 +33671,7 @@ gan5-gan5	󵆽󵆽	40	紧紧
 toui3-bin3	󶐳󵡻	40	随便
 bao1-za1	󵒹󴪁	40	爆炸
 moui2-nyak3	󶏪󸋏	39	每日
+pem3-moak3	󷩒󸴗	70	屏幕
 pem2-moak3	󷩒󸴗	58	屏幕
 sau5-sre5	󷗕󵾩	58	手写
 lou2-gon4	󵝂󶯼	58	老公
