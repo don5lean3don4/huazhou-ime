@@ -120,6 +120,14 @@
 
 字符都在补充私用区 A（U+F4930–U+F9214），代码里按码位切分（`Character.charCount`），不能用 `charAt`，否则代理对会被切坏。
 
+### 化州文语料库（字词级）
+
+`assets/` 里的数据同时整理成一套独立的数据包，放在 [`corpus/`](corpus/) 目录，可直接下载使用：
+
+- 字音表 9,361 行、字形表 18,681 个字形、词表 35,506 条（常用词／成语／精选词）
+- 组词联想 61,835 条、汉字频次表 2,071 行、字母表 61 个（20 声母 + 41 韵母）
+- 全部为 UTF-8 TSV，字段说明和统计见 [`corpus/README.md`](corpus/README.md)
+
 ## 构建
 
 需要 JDK 17、安卓构建工具 34、API 35 的 `android.jar`，放在本仓库上一级的 `tools` 目录下（路径写在 `build.ps1` 开头，可自行修改）：
@@ -147,6 +155,7 @@ java -cp build/testclasses PunctTest
 ├─ src/com/huazhou/ime/   # 输入法服务、键盘视图、字典、词库、标点表、引导页
 ├─ res/                   # 图标、文字资源、输入法声明
 ├─ assets/                # 字库 + 词库 + 字体
+├─ corpus/                # 化州文语料库（字词级 TSV 数据包）
 ├─ test/                  # 纯 Java 单元测试
 ├─ tools/                 # 资源生成、图标生成、打包脚本
 ├─ docs/                  # 截图
