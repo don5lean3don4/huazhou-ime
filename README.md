@@ -186,4 +186,6 @@ java -cp build/testclasses PunctTest
 
 代码采用 MIT 协议：中文版见 [LICENSE](LICENSE)，英文原文见 [LICENSE.en.txt](LICENSE.en.txt)。
 
+语料数据：`corpus/` 目录下的字词级语料（TSV、统计.json、说明）采用 CC BY 4.0 协议，全文见 [corpus/LICENSE](corpus/LICENSE)；`corpus/build_corpus_pack.py` 沿用 MIT 协议。
+
 字体分两部分：化州文字形 `assets/hzfont.ttf` 为作者自创，保留所有权利，随仓库提供仅供本项目构建与运行；汉字字体 `assets/hzhanzi.otf` 是思源黑体（Noto Sans CJK SC）的子集，按 SIL OFL 1.1 授权，许可见 [OFL.txt](OFL.txt)。完整声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。

@@ -41,4 +41,7 @@ python build_corpus_pack.py
 
 ## 许可
 
-输入法代码为 MIT 协议；化州文字形、字体及本数据包的内容版权归作者所有。对外发布前请作者自行选定数据许可（例如 CC BY 4.0 或 CC0）。
+- 语料数据（`*.tsv`、`统计.json`、本说明）采用 **CC BY 4.0**（署名 4.0 国际）协议，协议全文见 [`LICENSE`](LICENSE)，协议要点见 <https://creativecommons.org/licenses/by/4.0/>。
+- 建议署名：`化州文语料库（字词级）by don5lean3don4，CC BY 4.0，来源 https://github.com/don5lean3don4/huazhou-ime/tree/main/corpus`。
+- `build_corpus_pack.py` 沿用仓库代码的 MIT 协议。
+- 化州文字形与字体（`assets/hzfont.ttf`）不在本数据包内，仍为作者自创、保留所有权利。
