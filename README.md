@@ -3,9 +3,9 @@
 用拉丁拼音输入**化州文**的安卓输入法。化州文是项目作者自建的文字，字符放在 Unicode 补充私用区 A（U+F4930 起），字形全部由自带字体提供。
 
 - 包名：`com.huazhou.ime`
-- 版本：v9.23.9（versionCode 53）
+- 版本：v9.24.0（versionCode 54）
 - 系统要求：安卓 5.0 及以上（最低 API 21），目标 API 34
-- 安装包：[`app/huazhou-ime-v9.23.9.apk`](app/huazhou-ime-v9.23.9.apk)（6.6 MB，含开源汉字字体）
+- 安装包：[`app/huazhou-ime-v9.24.0.apk`](app/huazhou-ime-v9.24.0.apk)（6.6 MB，含开源汉字字体）
 - 只用 Java 和安卓原生框架，不依赖 Gradle、AndroidX，直接调用构建工具链编译
 
 ![键盘](docs/keyboard.png)
@@ -17,6 +17,12 @@
 - **整串输入**：连着敲完整串拼音，词条和成语一次上屏，不用逐字挑
 - **候选栏对照**：字形下方标出常用汉字，看得懂再选
 - **字形换版**：v9.15 起换用新版字库字形
+
+## v9.24.0 更新
+
+- 多音字按词义补齐第二批：**长** cháng 按 cean 2/3 位置规则（长短 `cean3-din5`、延长 `im3-cean2`）/ zhǎng=`zean5`（长大 `zean5-dai3`、校长 `hao3-zean5`）；**数** 数学/数量=`sou1` / 数一数二、数落、倒数=`sou5`；**传** chuán 按 cin 2/3 位置规则（传说 `cin3-sit1`、宣传 `srin4-cin2`）/ zhuàn=`zin1`（传记、自传、传动）；**藏** zàng=`zong3`（西藏、藏族、宝藏）/ cáng=`cong2`（藏书、隐藏、收藏）；**当** dāng=`dong4`（当然、应当）/ dàng=`dong1`（当铺、适当、正当）；**应** yīng=`eng4`（应该 `eng4-koi4`）/ yìng=`eng1`（应用 `eng1-yon3`）；**少** shào=`siu1`（少爷、少年）/ shǎo=`siu5`（多少、减少）
+- **上** 改为特殊反向规则：单字 `sean2`；多字词词首 `sean2`、第二字及以后 `sean3`（上海 `sean2-hoi5`、马上 `ma2-sean3`、上楼 `sean2-lau2`、楼上 `lau3-sean3`）
+- 语料共改 575 行 / 581 字次；bigram 字形对同步重映射 334 行；34,599 条词条仍零码字错配、2/3 调校验零违规
 
 ## v9.23.9 更新
 
