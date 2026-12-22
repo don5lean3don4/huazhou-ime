@@ -3,9 +3,9 @@
 用拉丁拼音输入**化州文**的安卓输入法。化州文是项目作者自建的文字，字符放在 Unicode 补充私用区 A（U+F4930 起），字形全部由自带字体提供。
 
 - 包名：`com.huazhou.ime`
-- 版本：v9.24.1（versionCode 55）
+- 版本：v9.24.2（versionCode 56）
 - 系统要求：安卓 5.0 及以上（最低 API 21），目标 API 34
-- 安装包：[`app/huazhou-ime-v9.24.1.apk`](app/huazhou-ime-v9.24.1.apk)（6.6 MB，含开源汉字字体）
+- 安装包：[`app/huazhou-ime-v9.24.2.apk`](app/huazhou-ime-v9.24.2.apk)（6.6 MB，含开源汉字字体）
 - 只用 Java 和安卓原生框架，不依赖 Gradle、AndroidX，直接调用构建工具链编译
 
 ![键盘](docs/keyboard.png)
@@ -17,6 +17,14 @@
 - **整串输入**：连着敲完整串拼音，词条和成语一次上屏，不用逐字挑
 - **候选栏对照**：字形下方标出常用汉字，看得懂再选
 - **字形换版**：v9.15 起换用新版字库字形
+
+## v9.24.2 更新
+
+- **“上”字规则细化**：地名、村名、方位词的词首改读 3 调 `sean3`；其余仍按反向规则（单字 `sean2`，非地名/方位词词首 `sean2`，第二字及以后 `sean3`）
+- 语料落地 11 条：地名/村名 6 条（上党、上高、上城、上地、上涌、上官洲），方位词 5 条（上面、上边、上头、上方、上下）；上海* 8 条早已是 `sean3`，本次不动
+- 例：上面 `sean3-min3`、上边 `sean3-bin3`、上头 `sean3-tau2`、上方 `sean3-fong4`、上下 `sean3-ha2`、上高 `sean3-gou4`、上城 `sean3-sem2`、上地 `sean3-dei3`、上涌 `sean3-con4`、上党 `sean3-dong5`、上官洲 `sean3-gun4-zau4`
+- 不动：上楼 `sean2-lau2`、楼上 `lau3-sean3`、马上 `ma2-sean3`、上班 `sean2-bang4`、上上下下 `sean2-sean3-ha2-ha2`、上下左右 `sean2-ha2-dro5-yau3`、上官 `sean2-gun4`（姓氏）、上官云 `sean2-gun4-wan2`（人名）
+- 语料 34,597 条、bigram 61,835 行；成语/非地名上字词均未动；码字错配 0、2/3 调规则 0 违规；语料包同步重生成
 
 ## v9.24.1 更新
 
