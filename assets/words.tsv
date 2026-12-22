@@ -56,10 +56,10 @@ ga5	ga5-nye2	󴨽󵾾
 ka3	ka3-ka3-seng4	󴩓󴩓󶪔
 ka4	ka4-srei5	󴩔󵂩
 ka1	ka1-fe4	󴩗󵹪
-ha2	ha2-lau2	󴩪󷕂
+ha3-lau2	ha3-lau2	󴩫󷕂
 ha2	ha2-dae4	󴩪󶈼
-ha2	ha2-loi2	󴩪󶙂
-ha2	ha2-houi1	󴩪󶒩
+ha3-loi2	ha3-loi2	󴩫󶙂
+ha3-houi1	ha3-houi1	󴩫󶒩
 ha3	ha3-min3	󴩫󵢫
 ha3	ha3-dae4	󴩫󶈼
 ha3	ha3-lau2	󴩫󷕂
@@ -388,7 +388,7 @@ drou1	drou1-gan5	󵡕󵆽
 drou1	drou1-fak4	󵡕󸇨
 drou4	drou4-ouk4	󵡘󸤰
 drou4	drouk4-gam4	󸩠󷜼
-in2	in2-hau3	󵡮󷖋
+in3-hau3	in3-hau3	󵡯󷖋
 in3	in3-tin2	󵡯󵣲
 in3	in3-seng2	󵡯󶪒
 in3	in3-hau3	󵡯󷖋
@@ -612,8 +612,8 @@ houi1	houi1-nei5	󶒩󴾭
 houi1	houi1-gei5	󶒩󴿝
 houi1	houi1-dou1	󶒩󵛹
 houi1	houi1-lo4	󶒩󴰄
-woui2	woui2-houi1	󶔢󶒩
-woui2	woui2-loi2	󶔢󶙂
+woui3-houi1	woui3-houi1	󶔣󶒩
+woui3-loi2	woui3-loi2	󶔣󶙂
 woui2	woui2-fa1-zau4	󶔢󴧁󷖤
 woui2	woui2-ouk4-gei4	󶔢󸤰󴿜
 ngoui3	ngoui3-dou1	󶔯󵛹
@@ -632,7 +632,7 @@ toi3	toi3-gei5	󶘓󴿝
 toi3	toi3-ma3	󶘓󴦫
 toi3	toi3-wang4	󶘓󵑄
 toi3	toi3-san2	󶘓󵈲
-loi2	loi2-dou1	󶙂󵛹
+loi3-dou1	loi3-dou1	󶙃󵛹
 loi2	loi2-gei5	󶙂󴿝
 loi3	loi3-loi2-woui3-woui2	󶙃󶙂󶔣󶔢
 hoi4	hoi4-sram4	󶚌󷠈
