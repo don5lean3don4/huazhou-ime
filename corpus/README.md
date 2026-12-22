@@ -29,7 +29,7 @@
 
 ## 来源与复现
 
-- 原始数据：本仓库 `assets/` 下的 `dict.tsv`、`corpus.tsv`、`words.tsv`、`bigram.tsv`、`hanzi_rank.tsv`、`letters.tsv`、`letter_index.tsv`（v9.24.2）。
+- 原始数据：本仓库 `assets/` 下的 `dict.tsv`、`corpus.tsv`、`words.tsv`、`bigram.tsv`、`hanzi_rank.tsv`、`letters.tsv`、`letter_index.tsv`（v9.24.3）。
 - 成语名单：`tools/add_idioms_corpus.py`。
 - 重新生成（在 `corpus/` 目录下运行）：
 
