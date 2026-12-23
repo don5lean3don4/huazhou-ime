@@ -17,6 +17,14 @@ public class CorpusTest {
         }
     }
 
+
+    static boolean hasWord(Dict d, String pron, String chinese) {
+        for (Dict.Word w : d.wordsForPron(pron)) {
+            if (chinese.equals(w.chinese)) return true;
+        }
+        return false;
+    }
+
     public static void main(String[] args) throws Exception {
         String assets = args.length > 0 ? args[0] : "../assets";
         InputStream dict = new FileInputStream(assets + "/dict.tsv");
@@ -39,6 +47,12 @@ public class CorpusTest {
         check("啲".equals(d.firstHanzi("ni6")), "ni6 首字不是啲：" + d.firstHanzi("ni6"));
         check("厘".equals(d.firstHanzi("lei4")), "lei4 首字不是厘：" + d.firstHanzi("lei4"));
         check("冇".equals(d.hanziOptions("mou5").get(0)), "mou5 汉字候选首项不是冇");
+        check(hasWord(d, "srean4-sran1", "相信"), "相 相信未按 srean4");
+        check(hasWord(d, "srean1-pean1", "相片"), "相 相片未按 srean1");
+        check(hasWord(d, "srean4-zon1", "相中"), "相 相中未按 srean4");
+        check(hasWord(d, "srean1-sem4", "相声"), "相 相声未按 srean1");
+        check(!hasWord(d, "srean1-sran1", "相信"), "相信仍残留旧读 srean1");
+        check(!hasWord(d, "srean4-pean1", "相片"), "相片仍残留旧读 srean4");
 
         List<String> phrases = English.topPhrases(6);
         check(!phrases.isEmpty(), "英文短句为空");

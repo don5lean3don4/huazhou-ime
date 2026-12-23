@@ -20,7 +20,7 @@
 说明：
 
 - `03_词表.tsv` 由 `assets/corpus.tsv` 和 `assets/words.tsv`（904 行，剔除 4 条重复行后 900 行）合并而来；成语按 `tools/add_idioms_corpus.py` 里的成语名单标注。
-- 词表里有 1,369 行与别的行共用「拼音串 + 字形串」（同形异义词，如「丫鬟／丫环」），所以「拼音＋字形」唯一组合是 34,125 个。
+- 词表里有 1,369 行与别的行共用「拼音串 + 字形串」（同形异义词，如「丫鬟／丫环」），所以「拼音＋字形」唯一组合是 34,124 个。
 - 句级、篇章级语料这一版还没有。要加的话，在库中新建 `07_句子语料.tsv`，列用：编号、化州文、拼音、汉字、出处；有例句就能直接扩充。
 
 ## 字符与字体
@@ -29,7 +29,7 @@
 
 ## 来源与复现
 
-- 原始数据：本仓库 `assets/` 下的 `dict.tsv`、`corpus.tsv`、`words.tsv`、`bigram.tsv`、`hanzi_rank.tsv`、`letters.tsv`、`letter_index.tsv`（v9.24.5）。
+- 原始数据：本仓库 `assets/` 下的 `dict.tsv`、`corpus.tsv`、`words.tsv`、`bigram.tsv`、`hanzi_rank.tsv`、`letters.tsv`、`letter_index.tsv`（v9.24.6）。
 - 成语名单：`tools/add_idioms_corpus.py`。
 - 重新生成（在 `corpus/` 目录下运行）：
 
