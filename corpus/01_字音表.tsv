@@ -39,7 +39,7 @@ am6	am	6	󷙲󷙸	因
 an1	an	1	󵃭󵃳	印	
 an2	an	2	󵃮󵃴		
 an3	an	3	󵃯󵃵		
-an4	an	4	󵃰󵃶	恩	
+an4	an	4	󵃰󵃶	因恩	
 an5	an	5	󵃱󵃷		
 an6	an	6	󵃲󵃸	印	
 ang	ang		󴥉	晏鼹俺庵蓭	
@@ -1092,8 +1092,8 @@ dean1	dean	1	󶽙󶽟
 dean2	dean	2	󶽚󶽠		
 dean3	dean	3	󶽛󶽡		
 dean4	dean	4	󶽜󶽢		
-dean5	dean	5	󶽝󶽣	点	
-dean6	dean	6	󶽞󶽤	点	
+dean5	dean	5	󶽝󶽣		
+dean6	dean	6	󶽞󶽤		
 deau1	deau	1	󶁙󶁟		
 deau2	deau	2	󶁚󶁠		
 deau3	deau	3	󶁛󶁡		
@@ -1128,7 +1128,7 @@ deng3	deng	3	󶦻󶧁	定订腚锭啶碇掟
 deng4	deng	4	󶦼󶧂	盯丁叮钉町玎仃疔汀	
 deng5	deng	5	󶦽󶧃	顶鼎酊锭	
 deng6	deng	6	󶦾󶧄	钉	
-di1	di	1	󸿙󸿟	啲	
+di1	di	1	󸿙󸿟		
 di2	di	2	󸿚󸿠		
 di3	di	3	󸿛󸿡		
 di4	di	4	󸿜󸿢		
@@ -2036,12 +2036,12 @@ fam3	fam	3	󷛃󷛉	汾
 fam4	fam	4	󷛄󷛊	熏勋薰醺曛婚昏荤	
 fam5	fam	5	󷛅󷛋	汾	
 fam6	fam	6	󷛆󷛌	粪婚	
-fan1	fan	1	󵅁󵅇	训驯瞓	
+fan1	fan	1	󵅁󵅇	分训驯瞓	
 fan2	fan	2	󵅂󵅈	坟愤焚	
-fan3	fan	3	󵅃󵅉	份坟忿焚	
-fan4	fan	4	󵅄󵅊	分芬纷酚氛吩玢棼	
+fan3	fan	3	󵅃󵅉	分份坟忿焚	
+fan4	fan	4	󵅄󵅊	芬纷酚氛吩玢棼	
 fan5	fan	5	󵅅󵅋	粉	
-fan6	fan	6	󵅆󵅌	粉分坟	
+fan6	fan	6	󵅆󵅌	粉坟	
 fang1	fang	1	󵌡󵌧	泛贩	
 fang2	fang	2	󵌢󵌨	烦帆凡矾	
 fang3	fang	3	󵌣󵌩	泛饭烦范樊帆凡犯繁贩梵番藩蕃矾忛	
@@ -4008,7 +4008,7 @@ leau6	leau	6	󶂦󶂬
 lei1	lei	1	󴿁󴿇		
 lei2	lei	2	󴿂󴿈	离里李理梨厘鲤锂狸俚履	
 lei3	lei	3	󴿃󴿉	离利莉梨厘漓俐篱脷厉吏痢蓠	
-lei4	lei	4	󴿄󴿊	厘璃嚟	
+lei4	lei	4	󴿄󴿊	厘璃	
 lei5	lei	5	󴿅󴿋	里	
 lei6	lei	6	󴿆󴿌	理厘	
 leik1	leik	1	󸡥󸡩		
@@ -5444,7 +5444,7 @@ ni2	ni	2	󹀊󹀐
 ni3	ni	3	󹀋󹀑		
 ni4	ni	4	󹀌󹀒		
 ni5	ni	5	󹀍󹀓		
-ni6	ni	6	󹀎󹀔		
+ni6	ni	6	󹀎󹀔	啲	
 nim1	nim	1	󷣩󷣯		
 nim2	nim	2	󷣪󷣰	暖	
 nim3	nim	3	󷣫󷣱	念鲶唸	
@@ -6421,7 +6421,7 @@ pei5	pei	5	󴼵󴼻	彼脾鄙
 pei6	pei	6	󴼶󴼼	屁皮	
 peik1	peik	1	󸠅󸠉		
 peik2	peik	2	󸠆󸠊		
-peik3	peik	3	󸠇󸠋		
+peik3	peik	3	󸠇󸠋	便	
 peik4	peik	4	󸠈󸠌	辟劈癖僻霹噼	
 pem1	pem	1	󷩑󷩗	併拼并	
 pem2	pem	2	󷩒󷩘	屏瓶并	
@@ -9034,7 +9034,7 @@ zin1	zin	1	󵦁󵦇	转战传饯
 zin2	zin	2	󵦂󵦈		
 zin3	zin	3	󵦃󵦉	贱	
 zin4	zin	4	󵦄󵦊	专砖颛毡笺	
-zin5	zin	5	󵦅󵦋	戬啭传	
+zin5	zin	5	󵦅󵦋	转戬啭传	
 zin6	zin	6	󵦆󵦌	毡砖	
 zit1	zit	1	󸛅󸛉	睫婕捷折哲浙辙蛰褶拙嘬	
 zit2	zit	2	󸛆󸛊		
@@ -9060,7 +9060,7 @@ zo1	zo	1	󴱡󴱧
 zo2	zo	2	󴱢󴱨		
 zo3	zo	3	󴱣󴱩		
 zo4	zo	4	󴱤󴱪		
-zo5	zo	5	󴱥󴱫	阻咗俎	
+zo5	zo	5	󴱥󴱫	阻俎	
 zo6	zo	6	󴱦󴱬		
 zoa1	zoa	1	󶸡󶸧		
 zoa2	zoa	2	󶸢󶸨		

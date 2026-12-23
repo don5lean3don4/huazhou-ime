@@ -33,8 +33,11 @@ public class CorpusTest {
         check(!d.wordsForPron("nei2-hou5").isEmpty(), "普通话「您好」未加载");
         check("冇".equals(d.firstHanzi("mou5")), "mou5 首字不是冇：" + d.firstHanzi("mou5"));
         check("嘅".equals(d.firstHanzi("ge3")), "ge3 首字不是嘅：" + d.firstHanzi("ge3"));
-        check("嚟".equals(d.firstHanzi("lei4")), "lei4 首字不是嚟：" + d.firstHanzi("lei4"));
-        check("啲".equals(d.firstHanzi("di1")), "di1 首字不是啲：" + d.firstHanzi("di1"));
+        check("点".equals(d.firstHanzi("din5")), "din5 首字不是点：" + d.firstHanzi("din5"));
+        check("嗲".equals(d.firstHanzi("de3")), "de3 首字不是嗲：" + d.firstHanzi("de3"));
+        check("来".equals(d.firstHanzi("loi2")), "loi2 首字不是来：" + d.firstHanzi("loi2"));
+        check("啲".equals(d.firstHanzi("ni6")), "ni6 首字不是啲：" + d.firstHanzi("ni6"));
+        check("厘".equals(d.firstHanzi("lei4")), "lei4 首字不是厘：" + d.firstHanzi("lei4"));
         check("冇".equals(d.hanziOptions("mou5").get(0)), "mou5 汉字候选首项不是冇");
 
         List<String> phrases = English.topPhrases(6);

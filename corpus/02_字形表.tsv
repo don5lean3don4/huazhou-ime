@@ -70,8 +70,8 @@
 69	󵃴	U+F50F4	an2	an	2	2	2	
 70	󵃯	U+F50EF	an3	an	3	1	2	
 71	󵃵	U+F50F5	an3	an	3	2	2	
-72	󵃰	U+F50F0	an4	an	4	1	2	恩
-73	󵃶	U+F50F6	an4	an	4	2	2	恩
+72	󵃰	U+F50F0	an4	an	4	1	2	因恩
+73	󵃶	U+F50F6	an4	an	4	2	2	因恩
 74	󵃱	U+F50F1	an5	an	5	1	2	
 75	󵃷	U+F50F7	an5	an	5	2	2	
 76	󵃲	U+F50F2	an6	an	6	1	2	印
@@ -2174,10 +2174,10 @@
 2173	󶽡	U+F6F61	dean3	dean	3	2	2	
 2174	󶽜	U+F6F5C	dean4	dean	4	1	2	
 2175	󶽢	U+F6F62	dean4	dean	4	2	2	
-2176	󶽝	U+F6F5D	dean5	dean	5	1	2	点
-2177	󶽣	U+F6F63	dean5	dean	5	2	2	点
-2178	󶽞	U+F6F5E	dean6	dean	6	1	2	点
-2179	󶽤	U+F6F64	dean6	dean	6	2	2	点
+2176	󶽝	U+F6F5D	dean5	dean	5	1	2	
+2177	󶽣	U+F6F63	dean5	dean	5	2	2	
+2178	󶽞	U+F6F5E	dean6	dean	6	1	2	
+2179	󶽤	U+F6F64	dean6	dean	6	2	2	
 2180	󶁙	U+F6059	deau1	deau	1	1	2	
 2181	󶁟	U+F605F	deau1	deau	1	2	2	
 2182	󶁚	U+F605A	deau2	deau	2	1	2	
@@ -2246,8 +2246,8 @@
 2245	󶧃	U+F69C3	deng5	deng	5	2	2	顶鼎酊锭
 2246	󶦾	U+F69BE	deng6	deng	6	1	2	钉
 2247	󶧄	U+F69C4	deng6	deng	6	2	2	钉
-2248	󸿙	U+F8FD9	di1	di	1	1	2	啲
-2249	󸿟	U+F8FDF	di1	di	1	2	2	啲
+2248	󸿙	U+F8FD9	di1	di	1	1	2	
+2249	󸿟	U+F8FDF	di1	di	1	2	2	
 2250	󸿚	U+F8FDA	di2	di	2	1	2	
 2251	󸿠	U+F8FE0	di2	di	2	2	2	
 2252	󸿛	U+F8FDB	di3	di	3	1	2	
@@ -4052,18 +4052,18 @@
 4051	󷛋	U+F76CB	fam5	fam	5	2	2	汾
 4052	󷛆	U+F76C6	fam6	fam	6	1	2	粪婚
 4053	󷛌	U+F76CC	fam6	fam	6	2	2	粪婚
-4054	󵅁	U+F5141	fan1	fan	1	1	2	训驯瞓
-4055	󵅇	U+F5147	fan1	fan	1	2	2	训驯瞓
+4054	󵅁	U+F5141	fan1	fan	1	1	2	分训驯瞓
+4055	󵅇	U+F5147	fan1	fan	1	2	2	分训驯瞓
 4056	󵅂	U+F5142	fan2	fan	2	1	2	坟愤焚
 4057	󵅈	U+F5148	fan2	fan	2	2	2	坟愤焚
-4058	󵅃	U+F5143	fan3	fan	3	1	2	份坟忿焚
-4059	󵅉	U+F5149	fan3	fan	3	2	2	份坟忿焚
-4060	󵅄	U+F5144	fan4	fan	4	1	2	分芬纷酚氛吩玢棼
-4061	󵅊	U+F514A	fan4	fan	4	2	2	分芬纷酚氛吩玢棼
+4058	󵅃	U+F5143	fan3	fan	3	1	2	分份坟忿焚
+4059	󵅉	U+F5149	fan3	fan	3	2	2	分份坟忿焚
+4060	󵅄	U+F5144	fan4	fan	4	1	2	芬纷酚氛吩玢棼
+4061	󵅊	U+F514A	fan4	fan	4	2	2	芬纷酚氛吩玢棼
 4062	󵅅	U+F5145	fan5	fan	5	1	2	粉
 4063	󵅋	U+F514B	fan5	fan	5	2	2	粉
-4064	󵅆	U+F5146	fan6	fan	6	1	2	粉分坟
-4065	󵅌	U+F514C	fan6	fan	6	2	2	粉分坟
+4064	󵅆	U+F5146	fan6	fan	6	1	2	粉坟
+4065	󵅌	U+F514C	fan6	fan	6	2	2	粉坟
 4066	󵌡	U+F5321	fang1	fang	1	1	2	泛贩
 4067	󵌧	U+F5327	fang1	fang	1	2	2	泛贩
 4068	󵌢	U+F5322	fang2	fang	2	1	2	烦帆凡矾
@@ -7991,8 +7991,8 @@
 7990	󴿈	U+F4FC8	lei2	lei	2	2	2	离里李理梨厘鲤锂狸俚履
 7991	󴿃	U+F4FC3	lei3	lei	3	1	2	离利莉梨厘漓俐篱脷厉吏痢蓠
 7992	󴿉	U+F4FC9	lei3	lei	3	2	2	离利莉梨厘漓俐篱脷厉吏痢蓠
-7993	󴿄	U+F4FC4	lei4	lei	4	1	2	厘璃嚟
-7994	󴿊	U+F4FCA	lei4	lei	4	2	2	厘璃嚟
+7993	󴿄	U+F4FC4	lei4	lei	4	1	2	厘璃
+7994	󴿊	U+F4FCA	lei4	lei	4	2	2	厘璃
 7995	󴿅	U+F4FC5	lei5	lei	5	1	2	里
 7996	󴿋	U+F4FCB	lei5	lei	5	2	2	里
 7997	󴿆	U+F4FC6	lei6	lei	6	1	2	理厘
@@ -10861,8 +10861,8 @@
 10860	󹀒	U+F9012	ni4	ni	4	2	2	
 10861	󹀍	U+F900D	ni5	ni	5	1	2	
 10862	󹀓	U+F9013	ni5	ni	5	2	2	
-10863	󹀎	U+F900E	ni6	ni	6	1	2	
-10864	󹀔	U+F9014	ni6	ni	6	2	2	
+10863	󹀎	U+F900E	ni6	ni	6	1	2	啲
+10864	󹀔	U+F9014	ni6	ni	6	2	2	啲
 10865	󷣩	U+F78E9	nim1	nim	1	1	2	
 10866	󷣯	U+F78EF	nim1	nim	1	2	2	
 10867	󷣪	U+F78EA	nim2	nim	2	1	2	暖
@@ -12805,8 +12805,8 @@
 12804	󸠉	U+F8809	peik1	peik	1	2	2	
 12805	󸠆	U+F8806	peik2	peik	2	1	2	
 12806	󸠊	U+F880A	peik2	peik	2	2	2	
-12807	󸠇	U+F8807	peik3	peik	3	1	2	
-12808	󸠋	U+F880B	peik3	peik	3	2	2	
+12807	󸠇	U+F8807	peik3	peik	3	1	2	便
+12808	󸠋	U+F880B	peik3	peik	3	2	2	便
 12809	󸠈	U+F8808	peik4	peik	4	1	2	辟劈癖僻霹噼
 12810	󸠌	U+F880C	peik4	peik	4	2	2	辟劈癖僻霹噼
 12811	󷩑	U+F7A51	pem1	pem	1	1	2	併拼并
@@ -18028,8 +18028,8 @@
 18027	󵦉	U+F5989	zin3	zin	3	2	2	贱
 18028	󵦄	U+F5984	zin4	zin	4	1	2	专砖颛毡笺
 18029	󵦊	U+F598A	zin4	zin	4	2	2	专砖颛毡笺
-18030	󵦅	U+F5985	zin5	zin	5	1	2	戬啭传
-18031	󵦋	U+F598B	zin5	zin	5	2	2	戬啭传
+18030	󵦅	U+F5985	zin5	zin	5	1	2	转戬啭传
+18031	󵦋	U+F598B	zin5	zin	5	2	2	转戬啭传
 18032	󵦆	U+F5986	zin6	zin	6	1	2	毡砖
 18033	󵦌	U+F598C	zin6	zin	6	2	2	毡砖
 18034	󸛅	U+F86C5	zit1	zit	1	1	2	睫婕捷折哲浙辙蛰褶拙嘬
@@ -18080,8 +18080,8 @@
 18079	󴱩	U+F4C69	zo3	zo	3	2	2	
 18080	󴱤	U+F4C64	zo4	zo	4	1	2	
 18081	󴱪	U+F4C6A	zo4	zo	4	2	2	
-18082	󴱥	U+F4C65	zo5	zo	5	1	2	阻咗俎
-18083	󴱫	U+F4C6B	zo5	zo	5	2	2	阻咗俎
+18082	󴱥	U+F4C65	zo5	zo	5	1	2	阻俎
+18083	󴱫	U+F4C6B	zo5	zo	5	2	2	阻俎
 18084	󴱦	U+F4C66	zo6	zo	6	1	2	
 18085	󴱬	U+F4C6C	zo6	zo	6	2	2	
 18086	󶸡	U+F6E21	zoa1	zoa	1	1	2	
