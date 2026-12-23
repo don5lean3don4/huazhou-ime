@@ -166,12 +166,12 @@ public class DictTest {
         check(hasCompose, "真正缺音节时仍有拼合兜底");
         System.out.println("kak4 汉字：" + kakHan + "；kat4 候选 " + kat4.size());
 
-        // 7c. 董亮东8 在 ci1/ci2/ci3/ci5 新增的汉字必须进候选
+        // 7c. ci 系列：第九批起“处”只在 ci2(名词)/ci5(动词)，旧读 ci1 不再挂“处”
         String ci1 = hanOf(d, "ci1");
         String ci2 = hanOf(d, "ci2");
         String ci3 = hanOf(d, "ci3");
         String ci5 = hanOf(d, "ci5");
-        check(ci1.contains("处"), "ci1 含「处」：" + ci1);
+        check(!ci1.contains("处"), "ci1 不应再含旧读「处」：" + ci1);
         check(ci2.contains("处") && ci2.contains("除"), "ci2 含「处除」：" + ci2);
         check(ci2.contains("杵") && ci2.contains("橱") && ci2.contains("滁"),
                 "ci2 含「杵橱滁」：" + ci2);
@@ -179,6 +179,23 @@ public class DictTest {
                 && ci3.contains("滁"), "ci3 含「除杵橱滁」：" + ci3);
         check(ci5.contains("处"), "ci5 含「处」：" + ci5);
         System.out.println("ci2 汉字：" + ci2);
+
+        // 7e. 第九批多音字：新读音候选入列、旧读音候选清理
+        check(hanOf(d, "hong5").contains("行"), "hong5 含「行」：" + hanOf(d, "hong5"));
+        check(!hanOf(d, "hang2").contains("行"), "hang2 不应再含旧读「行」");
+        check(!hanOf(d, "hong2").contains("行"), "hong2 不应再含旧读「行」");
+        check(!hanOf(d, "hong3").contains("行"), "hong3 不应再含旧读「行」");
+        check(hanOf(d, "si2").contains("使"), "si2 含「使」：" + hanOf(d, "si2"));
+        check(hanOf(d, "dou4").contains("度") && hanOf(d, "douk3").contains("度"),
+                "dou4/douk3 含「度」");
+        check(!hanOf(d, "dou3").contains("度"), "dou3 不应再含旧读「度」");
+        check(hanOf(d, "de3").startsWith("嗲") && hanOf(d, "de3").contains("了"),
+                "de3 首字仍为嗲且含「了」：" + hanOf(d, "de3"));
+        check(hanOf(d, "tan1").contains("亲"), "tan1 含「亲」：" + hanOf(d, "tan1"));
+        check(!hanOf(d, "guong1").contains("降") && !hanOf(d, "guun1").contains("冠")
+                && !hanOf(d, "gae6").contains("龟") && !hanOf(d, "nyon5").contains("佣")
+                && !hanOf(d, "sam4").contains("参") && !hanOf(d, "hao3").contains("校"),
+                "旧读音候选已清理：降/冠/龟/佣/参/校");
 
         // 7d. 董亮东9 在 pak1/pat1 补的字必须进候选
         String pak1 = hanOf(d, "pak1");
